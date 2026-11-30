@@ -169,7 +169,7 @@ public class NetworkGameManager : NetworkBehaviour
 
     private void SpawnEnemy()
     {
-        Debug.Log("Spawn enemy called");
+        //Debug.Log("Spawn enemy called");
         if (!NetworkManager.Singleton.IsServer)
         {
             return;
@@ -362,7 +362,14 @@ public class NetworkGameManager : NetworkBehaviour
                 enemiesCleared.Value = true;
             }
 
-            if(enemiesCleared.Value == true)
+            //Adds an extra minute every 5 rounds
+            if (roundCount.Value % 5 == 0 && enemiesCleared.Value == true)
+            {
+                Debug.Log("Extra minute gained");
+                maxRoundTimerMinutes.Value++;
+            }
+
+            if (enemiesCleared.Value == true)
             {
                 roundCount.Value++;
                 maxEnemiesLeftToClear.Value++;
@@ -370,12 +377,6 @@ public class NetworkGameManager : NetworkBehaviour
                 roundTimerMinutes.Value = maxRoundTimerMinutes.Value;
                 roundTimerSeconds.Value = 59;
                 enemiesCleared.Value = false;
-            }
-
-            if (roundCount.Value == roundCount.Value % 5 && enemiesCleared.Value == true)
-            {
-                Debug.Log("Extra minute gained");
-                maxRoundTimerMinutes.Value++;
             }
         }
 
@@ -533,7 +534,7 @@ public class NetworkGameManager : NetworkBehaviour
             Debug.Log("All players ready! Round starting...");
             playersLostMessage.gameObject.SetActive(false);
             maxEnemiesLeftToClear.Value = 3;
-            maxRoundTimerMinutes.Value = 2; 
+            maxRoundTimerMinutes.Value = 1; 
             enemiesLeftToClearRound.Value = maxEnemiesLeftToClear.Value;
             roundTimerMinutes.Value = maxRoundTimerMinutes.Value;
             roundCount.Value++;

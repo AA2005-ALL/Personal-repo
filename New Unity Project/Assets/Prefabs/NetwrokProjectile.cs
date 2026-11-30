@@ -26,6 +26,8 @@ public class NetwrokProjectile : NetworkBehaviour
             despawnTime = Time.time + lifetime;
         }
 
+        MatchPredictedProjectile();
+
         if (!IsServer && syncedShooterClientId.Value == NetworkManager.LocalClientId)
         {
             projectileVisual.enabled = false;
@@ -69,7 +71,7 @@ public class NetwrokProjectile : NetworkBehaviour
             {
                 NetworkEnemy enemy = hit.GetComponent<NetworkEnemy>();
 
-                bool killedEnemy = enemy.TakeDamage(playerShooter.GetComponent<PlayerWeapon>().damageDealt.Value);
+                bool killedEnemy = enemy.TakeDamage(playerShooter.GetComponent<PlayerWeapon>().damageDealt);
 
                 if (killedEnemy)
                 {
@@ -110,7 +112,7 @@ public class NetwrokProjectile : NetworkBehaviour
                 {
                     if (playerShooter.NetworkObjectId == shooterNetworkObjectId)
                     {
-                        killedPlayer = target.TakeDamage(playerShooter.GetComponent<PlayerWeapon>().damageDealt.Value);
+                        killedPlayer = target.TakeDamage(playerShooter.GetComponent<PlayerWeapon>().damageDealt);
 
                         if (killedPlayer)
                         {

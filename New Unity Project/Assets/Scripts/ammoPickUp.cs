@@ -24,8 +24,9 @@ public class ammoPickUp : NetworkBehaviour
         {
             PlayerWeapon playerAmmo = other.gameObject.GetComponent<PlayerWeapon>();
 
-            if (playerAmmo.ammoInClip.Value == 30)
+            if (playerAmmo.ammoInClip.Value == playerAmmo.maxAmmoInClip.Value)
             {
+                playerAmmo.totalAmmoRemaining.Value += ammoToAdd;
                 return;
             }
 
@@ -41,7 +42,7 @@ public class ammoPickUp : NetworkBehaviour
             //Simple ammo addition 
             else
             {
-                playerAmmo.ammoInClip.Value += 5;
+                playerAmmo.ammoInClip.Value += ammoToAdd;
             }
 
             if (!IsServer)

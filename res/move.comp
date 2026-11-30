@@ -61,6 +61,40 @@ void main()
 	position[i] = vec4(p, 0.0);
 	velocity[i] = vec4(v, 0.0);
 
+	if(position[i].x == position[i + 1].x)
+	{
+	  	bounce(p.x, v.x, -halfSide, halfSide);
+	}
+
+	for (int j = 0; j < objectCount; j++)
+	{
+	   if(i == j)
+	   {
+	      continue;
+	   }
+	   
+	   if(position[i] == position[j])
+	    {
+		    v = -velocity[j].xyz;
+		    bounce(p.x, v.x, -halfSide, halfSide);
+				
+				mat4 scale = mat4(
+		        vec4(200.0, 0.0, 0.0, 0.0),
+		        vec4(0.0, 200.0, 0.0, 0.0),
+		        vec4(0.0, 0.0, 200.0, 0.0),
+		        vec4(0.0, 0.0, 0.0, 1.0));
+		}
+
+		else
+		{
+		  	mat4 scale = mat4(
+		    vec4(OBJECT_SCALE, 0.0, 0.0, 0.0),
+		    vec4(0.0, OBJECT_SCALE, 0.0, 0.0),
+		    vec4(0.0, 0.0, OBJECT_SCALE, 0.0),
+		    vec4(0.0, 0.0, 0.0, 1.0));
+		}
+	}
+
 	// same matrix as updateTransforms on the CPU: turn about y, scale, then translate
 	float angle = time + float(i) * 0.01;
 	float c = cos(angle);

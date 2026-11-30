@@ -3,9 +3,9 @@
 #include <iostream>
 #include <cmath>
 
-static const int START_OBJECT_COUNT = 0;
-static const int MIN_OBJECT_COUNT = 0;
-static const int MAX_OBJECT_COUNT = 0;   // immutable storage cannot grow, so allocate the ceiling
+static const int START_OBJECT_COUNT = 100;
+static const int MIN_OBJECT_COUNT = 100;
+static const int MAX_OBJECT_COUNT = 10000;   // immutable storage cannot grow, so allocate the ceiling
 static const float GRID_SPACING = 2.0f;
 static const float OBJECT_SCALE = 0.6f;        // same 0.6 in move.comp
 static const int FRAMES_PER_TIMING_PRINT = 60;
@@ -476,40 +476,25 @@ void MainGame::processInput()
 
 			if (evnt.key.keysym.sym == SDLK_UP)
 			{
-				//const bool up = (evnt.key.keysym.sym == SDLK_UP);
-				myCamera.MoveForward(5.0f);
-				//if (up && objectCount * 10 > MAX_OBJECT_COUNT)
-				//{
-				//	std::cout << "already at the ceiling: " << MAX_OBJECT_COUNT << " objects" << std::endl;
-				//}
+				const bool up = (evnt.key.keysym.sym == SDLK_UP);
+				//myCamera.MoveForward(5.0f);
+				if (up && objectCount * 10 > MAX_OBJECT_COUNT)
+				{
+					std::cout << "already at the ceiling: " << MAX_OBJECT_COUNT << " objects" << std::endl;
+				}
 
-				//else if (!up && objectCount / 10 < MIN_OBJECT_COUNT)
-				//{
-				//	std::cout << "already at the floor: " << MIN_OBJECT_COUNT << " objects" << std::endl;
-				//}
+				else if (!up && objectCount / 10 < MIN_OBJECT_COUNT)
+				{
+					std::cout << "already at the floor: " << MIN_OBJECT_COUNT << " objects" << std::endl;
+				}
 
-				//else
-				//{
-				//	objectCount = up ? objectCount * 10 : objectCount / 10;
-				//	std::cout << "object count " << objectCount << std::endl;
-				//	layoutGrid();
-				//	placeCamera();
-				//}
-			}
-
-			if (evnt.key.keysym.sym == SDLK_DOWN)
-			{
-				myCamera.MoveBack(5.0f);
-			}
-
-			if (evnt.key.keysym.sym == SDLK_LEFT)
-			{
-				myCamera.MoveLeft(5.0f);
-			}
-
-			if (evnt.key.keysym.sym == SDLK_RIGHT)
-			{
-				myCamera.MoveRight(5.0f);
+				else
+				{
+					objectCount = up ? objectCount * 10 : objectCount / 10;
+					std::cout << "object count " << objectCount << std::endl;
+					layoutGrid();
+					placeCamera();
+				}
 			}
 			break;
 		}

@@ -25,13 +25,13 @@ public class PlayerWeapon : NetworkBehaviour
     public NetworkVariable<int> grenadeAmount = new NetworkVariable<int>(1);
 
     NetworkVariable<int> maxGrenadeCount = new NetworkVariable<int>(2);
-    NetworkVariable<int> totalAmmoRemaining = new NetworkVariable<int>(120);
+    public NetworkVariable<int> totalAmmoRemaining = new NetworkVariable<int>(120);
 
-    public NetworkVariable<int> damageDealt = new NetworkVariable<int>(10);
+    public int damageDealt = 10;
 
     public PlayerInputs controls;
     private float nextFireTime;
-    public int currentWeapon;
+    public NetworkVariable<int> currentWeapon = new NetworkVariable<int>(0);
     private int nextShotId;
     private Dictionary<int, PredictedProjectile> predictedShots = new Dictionary<int, PredictedProjectile>();
 
@@ -40,7 +40,6 @@ public class PlayerWeapon : NetworkBehaviour
     private void Awake()
     {
         controls = new PlayerInputs();
-        currentWeapon = 0;
         networkData = GetComponent<PlayerNetworkData>();
         reloadAudio = GetComponent<AudioSource>();
         ammoDisplay = transform.GetChild(0).GetChild(1).GetComponent<TMP_Text>();
@@ -49,6 +48,11 @@ public class PlayerWeapon : NetworkBehaviour
     private void OnAmmoValueChanged(int previousValue, int newValue)
     {
         updateAmmoUI();
+    }
+
+    private void OnWeaponChanged(int previousWeapon, int newWeapon)
+    {
+        updateWeapon();
     }
 
 
@@ -68,6 +72,7 @@ public class PlayerWeapon : NetworkBehaviour
         ammoInClip.OnValueChanged += OnAmmoValueChanged;
         totalAmmoRemaining.OnValueChanged += OnAmmoValueChanged;
         maxAmmoInClip.OnValueChanged += OnAmmoValueChanged;
+        currentWeapon.OnValueChanged += OnWeaponChanged;
 
         updateAmmoUI();
     }
@@ -78,6 +83,11 @@ public class PlayerWeapon : NetworkBehaviour
         {
             controls.Player.Disable();
         }
+
+        ammoInClip.OnValueChanged -= OnAmmoValueChanged;
+        totalAmmoRemaining.OnValueChanged -= OnAmmoValueChanged;
+        maxAmmoInClip.OnValueChanged -= OnAmmoValueChanged;
+        currentWeapon.OnValueChanged -= OnWeaponChanged;
     }
 
     private void Update()
@@ -92,36 +102,16 @@ public class PlayerWeapon : NetworkBehaviour
             return;
         }
 
-        if (controls.Player.SwitchWeapon.WasPressedThisFrame())
+        //Ensures that a negative ammo remaining can't appear in UI
+        if (totalAmmoRemaining.Value <= 0)
         {
-            Debug.Log(currentWeapon);
-
-            if (currentWeapon == 0)
-            {
-                currentWeapon = 1;
-                damageDealt.Value = 2;
-                fireInterval = 0.0001f;
-            }
-
-            else
-            {
-                currentWeapon = 0;
-                damageDealt.Value = 10;
-                fireInterval = 0.25f;
-            }
+            totalAmmoRemaining.Value = 0;
         }
 
-        //if (currentWeapon == 0)
-        //{
-        //    damageDealt.Value = 10;
-        //    fireInterval = 0.25f;
-        //}
-
-        //if (currentWeapon == 1)
-        //{
-        //    damageDealt.Value = 2;
-        //    fireInterval = 0.0001f;
-        //}
+        if (controls.Player.SwitchWeapon.WasPressedThisFrame())
+        {
+            SwitchWeaponRPC();
+        }
 
         if (controls.Player.Fire.WasPressedThisFrame())
         {
@@ -230,5 +220,27 @@ public class PlayerWeapon : NetworkBehaviour
     private void updateAmmoUI()
     {
         ammoDisplay.text = ammoInClip.Value.ToString() + "/" + totalAmmoRemaining.Value.ToString();
+    }
+
+    [Rpc(SendTo.Server)]
+    private void SwitchWeaponRPC()
+    {
+        currentWeapon.Value = currentWeapon.Value == 0 ? 1 : 0;
+        Debug.Log("This is the current weapon:" + currentWeapon.Value + " This is its damage: " + damageDealt);
+    }
+
+    private void updateWeapon()
+    {
+        if (currentWeapon.Value == 0)
+        {
+            damageDealt = 10;
+            fireInterval = 0.25f;
+        }
+
+        else
+        {
+            damageDealt = 2;
+            fireInterval = 0.1f;
+        }
     }
 }

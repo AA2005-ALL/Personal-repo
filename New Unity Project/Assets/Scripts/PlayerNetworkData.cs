@@ -19,6 +19,8 @@ public class PlayerNetworkData : NetworkBehaviour
 
     [SerializeField] GameObject invincibilityBubble;
 
+    [SerializeField] Slider healthBar;
+
     [SerializeField] Canvas spectatorView;
 
     [SerializeField] Canvas gameplayView;
@@ -52,6 +54,8 @@ public class PlayerNetworkData : NetworkBehaviour
         playerInfoText = GetComponentInChildren<TMP_Text>();
 
         invincibilityBubble = transform.GetChild(0).GetChild(3).gameObject;
+
+        healthBar = GetComponentInChildren<Slider>();
 
         GameObject spectatorview = GameObject.FindWithTag("Spectator");
 
@@ -220,7 +224,9 @@ public class PlayerNetworkData : NetworkBehaviour
 
         string readyStatus = IsPlaying.Value ? "PLAYING" : (IsReady.Value ? "READY" : "NOT READY");
 
-        playerInfoText.text = $"{PlayerName.Value}\n" + $"HP: {Health.Value}\n" + $"Score: {Score.Value}\n" + readyStatus + status;
+        playerInfoText.text = $"{PlayerName.Value}\n" + $"Score: {Score.Value}\n" + readyStatus + status;
+
+        healthBar.value = Health.Value;
     }
 
     private void UpdateServerPlayerRecord()
@@ -412,7 +418,7 @@ public class PlayerNetworkData : NetworkBehaviour
         float remainingTime = RespawnTime.Value - (float)NetworkManager.ServerTime.Time;
         int secondsRemaining = Mathf.CeilToInt(remainingTime);
         secondsRemaining = Mathf.Max(secondsRemaining, 0);
-        playerInfoText.text = $"{PlayerName.Value}\n" + $"HP: {Health.Value}\n" + $"Score: {Score.Value}\n" + $"DEAD\n" + $"Respawning in {secondsRemaining}...";
+        playerInfoText.text = $"{PlayerName.Value}\n" + $"Score: {Score.Value}\n" + $"DEAD\n" + $"Respawning in {secondsRemaining}...";
     }
 
     [Rpc(SendTo.Server)]

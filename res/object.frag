@@ -20,9 +20,10 @@ void main()
 	vec3 waterColour = vec3(0.0, 0.35, 0.65);
 	//FragColour = vec4(tint * (AMBIENT + (1.0 - AMBIENT) * ndl), 1.0);
 
-	if(gl_FragCoord.y > 500)
+	if(worldPos.y <= -4.0 && worldPos.y >= -7.0)
 	{
 	  FragColour = vec4(1.0, 1.0, 1.0, 1.0);
+	  //FragColour = vec4(tint * (AMBIENT + (1.0 - AMBIENT) * ndl), 1.0);
 	}
 
 	else
