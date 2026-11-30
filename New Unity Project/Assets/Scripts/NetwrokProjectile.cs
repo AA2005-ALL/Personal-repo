@@ -1,6 +1,5 @@
 using Unity.Netcode;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
 
 public class NetwrokProjectile : NetworkBehaviour
 {
@@ -86,8 +85,28 @@ public class NetwrokProjectile : NetworkBehaviour
                 return;
             }
 
+            //Carries out tank enemy damage logic
+            if (hit.GetComponent<TankEnemy>())
+            {
+                TankEnemy enemy = hit.GetComponent<TankEnemy>();
+
+                bool killedEnemy = enemy.TakeDamage(playerShooter.GetComponent<PlayerWeapon>().damageDealt);
+
+                if (killedEnemy)
+                {
+                    if (playerShooter != null)
+                    {
+                        playerShooter.AddScore(10);
+                    }
+                }
+
+                NetworkObject.Despawn();
+
+                return;
+            }
+
             //Carries out player damage logic
-            if(hit.GetComponent<PlayerNetworkData>())
+            if (hit.GetComponent<PlayerNetworkData>())
             {
                 PlayerNetworkData target = hit.GetComponent<PlayerNetworkData>();
 

@@ -1,10 +1,7 @@
-using System.Net;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 using TMPro;
-using System.Security.Cryptography;
-using System.Collections;
 
 
 public class PlayerWeapon : NetworkBehaviour

@@ -51,7 +51,7 @@
   <ItemGroup>
     <Compile Include="Assets\Scripts\muzzleFlashDespawner.cs" />
     <Compile Include="Assets\Scripts\PlayerData.cs" />
-    <Compile Include="Assets\Prefabs\PlayerWeapon.cs" />
+    <Compile Include="Assets\Scripts\PlayerWeapon.cs" />
     <Compile Include="Assets\Scripts\LeaderboardManager.cs" />
     <Compile Include="Assets\Scripts\PredictedProjectile.cs" />
     <Compile Include="Assets\Scripts\NetworkEnemy.cs" />
@@ -59,9 +59,10 @@
     <Compile Include="Assets\Scripts\ChatManager.cs" />
     <Compile Include="Assets\Scripts\PlayerController.cs" />
     <Compile Include="Assets\Scripts\NetworkGameManager.cs" />
+    <Compile Include="Assets\Scripts\TankEnemy.cs" />
     <Compile Include="Assets\Scripts\ammoPickUp.cs" />
     <Compile Include="Assets\Prefabs\Player Inputs.cs" />
-    <Compile Include="Assets\Prefabs\NetwrokProjectile.cs" />
+    <Compile Include="Assets\Scripts\NetwrokProjectile.cs" />
     <Compile Include="Assets\Scripts\movingBarricade.cs" />
     <Compile Include="Assets\Scripts\PlayerIconSelect.cs" />
     <Compile Include="Assets\Scripts\SpawnManager.cs" />

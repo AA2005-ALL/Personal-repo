@@ -4,16 +4,15 @@ using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
 using System.Collections;
 using System;
 using System.Linq;
-using NUnit.Framework.Interfaces;
 
 public class NetworkGameManager : NetworkBehaviour
 {
     [SerializeField] TMP_InputField playerNameInput;
     [SerializeField] GameObject enemyPrefab;
+    [SerializeField] GameObject tankEnemyPrefab;
     private Dictionary<ulong, PlayerData> connectedPlayers = new Dictionary<ulong, PlayerData>();
     private Dictionary<ulong, PlayerData> disconnectedPlayers = new Dictionary<ulong, PlayerData>();
     private Dictionary<string, PlayerData> savedSessions = new Dictionary<string, PlayerData>();
@@ -30,7 +29,7 @@ public class NetworkGameManager : NetworkBehaviour
 
     [SerializeField] TextMeshProUGUI enemiesLeftToClearRoundUI;
 
-    [SerializeField] TextMeshProUGUI playersLostMessage; 
+    [SerializeField] TextMeshProUGUI playersLostMessage;
     private bool matchStarted = false;
     public bool MatchStarted => matchStarted;
     private float ammoCooldown;
@@ -45,7 +44,11 @@ public class NetworkGameManager : NetworkBehaviour
 
     NetworkVariable<int> enemiesLeftToClearRound = new NetworkVariable<int>(0);
 
-    NetworkVariable<bool> enemiesCleared = new NetworkVariable<bool>(false); 
+    NetworkVariable<bool> enemiesCleared = new NetworkVariable<bool>(false);
+
+    NetworkVariable<bool> canSpawnTankEnemies = new NetworkVariable<bool>(false);
+
+    NetworkVariable<bool> roundLost = new NetworkVariable<bool>(false);
 
     public NetworkList<int> leaderboardScores = new NetworkList<int>();
     public NetworkList<FixedString64Bytes> leaderboardNames = new NetworkList<FixedString64Bytes>();
@@ -83,8 +86,22 @@ public class NetworkGameManager : NetworkBehaviour
         roundCount.OnValueChanged += OnRoundsChanged;
         enemiesCleared.OnValueChanged += OnEnemiesCleared;
         enemiesLeftToClearRound.OnValueChanged += OnEnemiesLeftToClearChanged;
+        canSpawnTankEnemies.OnValueChanged += OnCanSpawnTankEnemiesChanged;
+        roundLost.OnValueChanged += OnRoundLostChanged;
     }
 
+    public override void OnNetworkDespawn()
+    {
+        roundTimerMinutes.OnValueChanged -= OnMinutesChanged;
+        roundTimerSeconds.OnValueChanged -= OnSecondsChanged;
+        roundCount.OnValueChanged -= OnRoundsChanged;
+        enemiesCleared.OnValueChanged -= OnEnemiesCleared;
+        enemiesLeftToClearRound.OnValueChanged -= OnEnemiesLeftToClearChanged;
+        canSpawnTankEnemies.OnValueChanged -= OnCanSpawnTankEnemiesChanged;
+        roundLost.OnValueChanged -= OnRoundLostChanged;
+    }
+
+    #region Net variable subscriptions
     private void OnMinutesChanged(int previous, int current)
     {
         UpdateTimerUI();
@@ -105,10 +122,21 @@ public class NetworkGameManager : NetworkBehaviour
         UpdateRoundUI();
     }
 
+    private void OnCanSpawnTankEnemiesChanged(bool previous, bool current)
+    {
+        spawnTankEnemies();
+    }
+
     private void OnEnemiesLeftToClearChanged(int previous, int current)
     {
         UpdateEnemiesLeftUI();
     }
+
+    private void OnRoundLostChanged(bool previous, bool current)
+    {
+        UpdateRoundLossMessage();
+    }
+    #endregion
 
     private void OnEnable()
     {
@@ -167,6 +195,7 @@ public class NetworkGameManager : NetworkBehaviour
         CheckAllPlayersReady();
     }
 
+    #region Spawning and respawning
     private void SpawnEnemy()
     {
         //Debug.Log("Spawn enemy called");
@@ -228,7 +257,7 @@ public class NetworkGameManager : NetworkBehaviour
 
         SpawnEnemy();
     }
-
+    #endregion
 
     private void OnPlayerDisconnected(ulong clientId)
     {
@@ -297,17 +326,13 @@ public class NetworkGameManager : NetworkBehaviour
         return playerNameInput.text;
     }
 
+    #region Update function
     void Update()
     {
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && NetworkManager.Singleton != null && NetworkManager.Singleton.IsClient && !NetworkManager.Singleton.IsHost)
         {
             NetworkManager.Singleton.Shutdown();
         }
-
-        //if(Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame && NetworkManager.Singleton != null && NetworkManager.Singleton.IsClient && !NetworkManager.Singleton.IsHost)
-        //{
-
-        //}
 
         ammoCooldown -= Time.deltaTime;
 
@@ -318,7 +343,7 @@ public class NetworkGameManager : NetworkBehaviour
 
         if (matchStarted)
         {
-            if(livingEnemies.Count < enemiesLeftToClearRound.Value && ammoCooldown < 0)
+            if (livingEnemies.Count < enemiesLeftToClearRound.Value && ammoCooldown < 0)
             {
                 SpawnEnemy();
             }
@@ -331,12 +356,13 @@ public class NetworkGameManager : NetworkBehaviour
                 roundTimerSeconds.Value = 59;
             }
 
-            if(roundTimerMinutes.Value <= 0 && roundTimerSeconds.Value <= 0 && enemiesCleared.Value == false)
+            if (roundTimerMinutes.Value <= 0 && roundTimerSeconds.Value <= 0 && enemiesCleared.Value == false)
             {
                 //Loss conditions
                 Debug.Log("Players have lost");
 
                 matchStarted = false;
+                roundLost.Value = true;
 
                 roundCount.Value = 0;
 
@@ -355,9 +381,9 @@ public class NetworkGameManager : NetworkBehaviour
                     players[i].IsPlaying.Value = false;
                 }
             }
-            
+
             //Win conditions and round difficulty increases
-            if(enemiesLeftToClearRound.Value <= 0)
+            if (enemiesLeftToClearRound.Value <= 0)
             {
                 enemiesCleared.Value = true;
             }
@@ -366,7 +392,13 @@ public class NetworkGameManager : NetworkBehaviour
             if (roundCount.Value % 5 == 0 && enemiesCleared.Value == true)
             {
                 Debug.Log("Extra minute gained");
+                canSpawnTankEnemies.Value = true;
                 maxRoundTimerMinutes.Value++;
+            }
+
+            else if (roundCount.Value % 5 != 0)
+            {
+                canSpawnTankEnemies.Value = false;
             }
 
             if (enemiesCleared.Value == true)
@@ -386,7 +418,9 @@ public class NetworkGameManager : NetworkBehaviour
             spawnAmmoPickUps();
         }
     }
+    #endregion
 
+    #region UI updates
     private void UpdateTimerUI()
     {
         if (roundTimerSeconds.Value < 10)
@@ -408,6 +442,64 @@ public class NetworkGameManager : NetworkBehaviour
     private void UpdateEnemiesLeftUI()
     {
         enemiesLeftToClearRoundUI.text = "Enemies left: " + enemiesLeftToClearRound.Value.ToString();
+    }
+
+    private void UpdateRoundLossMessage()
+    {
+        if (roundLost.Value == true)
+        {
+            playersLostMessage.gameObject.SetActive(true);
+        }
+
+        else
+        {
+            playersLostMessage.gameObject.SetActive(false);
+        }
+    }
+    #endregion
+
+    private void spawnTankEnemies()
+    {
+        Debug.Log("Spawn tank enemy called");
+
+        if (canSpawnTankEnemies.Value == false)
+        {
+            return;
+        }
+
+        if (!NetworkManager.Singleton.IsServer)
+        {
+            return;
+        }
+
+        SpawnManager spawnManager = FindFirstObjectByType<SpawnManager>();
+
+        if (spawnManager == null)
+        {
+            Debug.LogError("Can't find spawn manager");
+            return;
+        }
+
+        Transform spawnPoint = spawnManager.GetRandomSpawnPoint();
+
+        if (spawnPoint == null)
+        {
+            Debug.LogError("Can't find a spawn point");
+            return;
+        }
+
+        GameObject enemy = Instantiate(tankEnemyPrefab, spawnPoint.position, Quaternion.identity);
+
+        if (enemy != null)
+        {
+            enemy.GetComponent<NetworkObject>().Spawn();
+            livingEnemies.Add(enemy.GetComponent<NetworkEnemy>());
+        }
+
+        else
+        {
+            Debug.LogError("No enemies?");
+        }
     }
 
     public void RegisterPlayerSession(ulong clientId, string sessionId)
@@ -508,17 +600,18 @@ public class NetworkGameManager : NetworkBehaviour
             //Ignores players that aren't ready 
             else
             {
-                continue; 
+                continue;
             }
         }
 
         //Ensures rounds cannot start unless all players are ready
-        if(readyPlayers.Count == players.Length)
+        if (readyPlayers.Count == players.Length)
         {
             Debug.Log("Round started set to true");
             matchStarted = true;
+            roundLost.Value = false;
 
-            for(int i = 0; i < readyPlayers.Count; i ++)
+            for (int i = 0; i < readyPlayers.Count; i++)
             {
                 readyPlayers[i].SetPlaying();
             }
@@ -529,12 +622,13 @@ public class NetworkGameManager : NetworkBehaviour
             matchStarted = false;
         }
 
-        if(matchStarted)
+        if (matchStarted)
         {
             Debug.Log("All players ready! Round starting...");
             playersLostMessage.gameObject.SetActive(false);
             maxEnemiesLeftToClear.Value = 3;
-            maxRoundTimerMinutes.Value = 1; 
+            maxRoundTimerMinutes.Value = 1;
+            roundTimerSeconds.Value = 59;
             enemiesLeftToClearRound.Value = maxEnemiesLeftToClear.Value;
             roundTimerMinutes.Value = maxRoundTimerMinutes.Value;
             roundCount.Value++;

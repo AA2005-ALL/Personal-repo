@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using Unity.Netcode;
 
@@ -27,7 +26,7 @@ public class ammoPickUp : NetworkBehaviour
             if (playerAmmo.ammoInClip.Value == playerAmmo.maxAmmoInClip.Value)
             {
                 playerAmmo.totalAmmoRemaining.Value += ammoToAdd;
-                return;
+                NetworkObject.Despawn();
             }
 
             //Calculates the players ammo count post pick up

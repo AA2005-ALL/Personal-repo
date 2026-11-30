@@ -44,11 +44,13 @@ public class NetworkEnemy : NetworkBehaviour
 
         Vector2 direction = ((Vector2)target.transform.position - rb.position).normalized;
 
-        float angle = Mathf.Atan2(direction.x, direction.y) * Mathf.Rad2Deg;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
-        Quaternion rotationToTarget = Quaternion.Euler(0f, 0f, angle);
+        float offset = angle - 90;
 
-        transform.localRotation = Quaternion.RotateTowards(transform.localRotation, rotationToTarget, 90);
+        Quaternion rotationToTarget = Quaternion.Euler(0f, 0f, offset);
+
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, rotationToTarget, 90);
 
         float shootingDistance = 100f;
 

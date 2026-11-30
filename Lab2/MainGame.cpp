@@ -109,11 +109,16 @@ void MainGame::initSystems()
 	waterBomb.loadModel("..\\res\\mine.obj");
 	waterBombTransform.GetModel();
 	explodingTexture.load("..\\res\\water.jpg");
+	waterTexture.load("..\\res\\water2.jpg");
+	waterFoamTexture.load("..\\res\\waterFoamTexture.png");
 	eMappingTexture.load("..\\res\\bomb.jpg");
 	instancedShader.init("..\\res\\instanced.vert", "..\\res\\object.frag");
 	terrainDrawShader.init("..\\res\\terrain.vert", "..\\res\\object.frag");
 	eMapping.init("..\\Lab2\\eMapping.vert", "..\\Lab2\\eMapping.frag");
 	geoShader.initGeo("..\\res\\shaderGeoText.vert", "..\\res\\shaderGeoText.geom", "..\\res\\shaderGeoText.frag");
+
+	waterFoamTexture.Bind(3);
+	waterTexture.Bind(4);
 
 	moveShader.initCompute("..\\res\\move.comp");
 	terrainCompShader.initCompute("..\\res\\terrain.comp");
@@ -375,6 +380,9 @@ void MainGame::drawTerrain()
 {
 	glBindTextureUnit(HEIGHT_TEXTURE_UNIT, heightTexture);
 	terrainDrawShader.Bind();
+	terrainDrawShader.setInt("waterTexture", 4); 
+	terrainDrawShader.setInt("waterFoamTexture", 3);
+	terrainDrawShader.setVec3("viewPos", myCamera.getPos());
 	terrainMesh.draw();
 }
 

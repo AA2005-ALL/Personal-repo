@@ -10,24 +10,39 @@ in vec2 texCoord;
 out vec4 FragColour;
 
 const vec3 LIGHT_DIR = normalize(vec3(0.4, 1.0, 0.3));
+const vec3 SPECULAR = vec3(1.0);
 const float AMBIENT = 0.15;
+const float SHININESS = 128.0;
+
+uniform sampler2D waterTexture; 
+uniform sampler2D waterFoamTexture;
+uniform vec3 viewPos; 
 
 void main()
 {
+    //Standard normal and water colour
 	vec3 N = normalize(worldNormal);
-	float ndl = max(dot(N, LIGHT_DIR), 0.0);
-	vec3 tint = 0.55 + 0.45 * cos(vec3(worldPos.x, worldPos.z, worldPos.x + worldPos.z) * 0.15 + vec3(0.0, 2.1, 4.2));
 	vec3 waterColour = vec3(0.0, 0.35, 0.65);
-	//FragColour = vec4(tint * (AMBIENT + (1.0 - AMBIENT) * ndl), 1.0);
 
-	if(worldPos.y <= -4.0 && worldPos.y >= -7.0)
-	{
-	  FragColour = vec4(1.0, 1.0, 1.0, 1.0);
-	  //FragColour = vec4(tint * (AMBIENT + (1.0 - AMBIENT) * ndl), 1.0);
-	}
+    vec3 waterTextureColour = texture(waterTexture, texCoord).rgb;
+    vec3 waterFoamTextureColour = texture(waterFoamTexture, texCoord).rgb;
 
-	else
-	{
-	  FragColour = vec4(waterColour * (AMBIENT + (1.0 - AMBIENT) * ndl),1.0);
-    }
+    //Smoothly interpolates between water and foam so that the foam blends in seamlessly 
+    float foamAmount = smoothstep(-7.0, -4.0, worldPos.y);
+
+    //Specular lighting 
+    vec3 viewDir = normalize(viewPos - worldPos);
+    vec3 reflectDir = reflect(-LIGHT_DIR, N);  
+    float spec = pow(max(dot(viewDir, reflectDir), 0.0), SHININESS);
+    vec3 specular = SPECULAR * spec;
+
+    //Carries out fresnal schlick equation
+    float fresnel = pow(1.0 - max(dot(viewDir, N), 0.0), 5.0);
+
+    vec3 combinedTexture = mix(waterTextureColour, waterFoamTextureColour, foamAmount);
+    
+    //Adds specular lighting with fresnel schlick approximation 
+    combinedTexture += specular * (0.2 + fresnel);
+
+	FragColour = vec4(combinedTexture, 1.0);
 }

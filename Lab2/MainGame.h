@@ -109,6 +109,8 @@ private:
 	GLint terrainTimeLoc;
 	Texture explodingTexture;
 	Texture eMappingTexture;
+	Texture waterFoamTexture;
+	Texture waterTexture;
 	bool terrainOn; // t key
 
 	float counter;         // seconds since start

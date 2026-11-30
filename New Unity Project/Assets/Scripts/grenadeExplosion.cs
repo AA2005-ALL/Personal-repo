@@ -75,7 +75,10 @@ public class grenadeExplosion : NetworkBehaviour
         yield return new WaitForSeconds(lifetime.Value);
 
         PlayerNetworkData[] players = FindObjectsByType<PlayerNetworkData>(FindObjectsSortMode.None);
+        NetworkEnemy[] enemies = FindObjectsByType<NetworkEnemy>(FindObjectsSortMode.None);
+        //TankEnemy[] tankEnemies = FindObjectsByType<TankEnemy>(FindObjectsSortMode.None);
 
+        //Player explosion damage
         for (int i = 0; i < players.Length; i++)
         {
             Debug.Log(players[i].transform.position + " This is the distance from this player to the explosion " + Vector3.Distance(transform.position, players[i].transform.position));
@@ -105,12 +108,41 @@ public class grenadeExplosion : NetworkBehaviour
             }
         }
 
+        //Enemy explosion damage
+        for (int i = 0; i < enemies.Length; i++)
+        {
+            if (Vector3.Distance(transform.position, enemies[i].transform.position) <= outerExplosionRadius && Vector3.Distance(transform.position, enemies[i].transform.position) > centralExplosionRadius)
+            {
+                Debug.Log("Dealing small explosion damage");
+                enemies[i].TakeDamage(smallExplosionDamage);
+            }
+
+            if (Vector3.Distance(transform.position, enemies[i].transform.position) <= centralExplosionRadius && Vector3.Distance(transform.position, enemies[i].transform.position) > innerExplosionRadius)
+            {
+                Debug.Log("Dealing medium explosion damage");
+                enemies[i].TakeDamage(mediumExplosionDamage);
+            }
+
+            if (Vector3.Distance(transform.position, enemies[i].transform.position) >= minimumDamageRadius && Vector3.Distance(transform.position, enemies[i].transform.position) <= innerExplosionRadius)
+            {
+                Debug.Log("Dealing maximum explosion damage");
+                enemies[i].TakeDamage(maxExplosionDamage);
+            }
+
+            if (Vector3.Distance(transform.position, enemies[i].transform.position) > outerExplosionRadius)
+            {
+                Debug.Log("Dealing no explosion damage");
+            }
+        }
+
+        //Creates explosion particles and players explosion sound
         NetworkObject explosion = Instantiate(explosionPrefab, transform.position, transform.rotation);
         explosionSound.Play();
         explosion.Spawn();
 
         yield return new WaitForSeconds(despawnTime.Value);
 
+        //Despawns after explosion is complete
         explosion.Despawn();
         NetworkObject.Despawn();
     }

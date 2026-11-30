@@ -1,5 +1,3 @@
-
-using System.Collections;
 using TMPro;
 using Unity.Collections;
 using Unity.Netcode;
@@ -331,6 +329,11 @@ public class PlayerNetworkData : NetworkBehaviour
         if (playerVisual != null)
         {
             playerVisual.gameObject.SetActive(IsAlive.Value);
+        }
+
+        if(!IsOwner)
+        {
+            return;
         }
 
         if(IsAlive.Value == true)

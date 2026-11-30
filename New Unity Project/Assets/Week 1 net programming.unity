@@ -291,7 +291,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 11.159973, y: -54.03}
+  m_AnchoredPosition: {x: 11.159973, y: -54.03003}
   m_SizeDelta: {x: 280.9, y: 50}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &39542618
@@ -7577,6 +7577,10 @@ PrefabInstance:
       propertyPath: playerNameInput
       value: 
       objectReference: {fileID: 1797869783323176383}
+    - target: {fileID: 9030753299049036015, guid: 820bbc1fc3f7839458b56a67eef4bd73, type: 3}
+      propertyPath: tankEnemyPrefab
+      value: 
+      objectReference: {fileID: 6608244431155446101, guid: a25bf6472e6b8664fb40c3e55ed27839, type: 3}
     - target: {fileID: 9030753299049036015, guid: 820bbc1fc3f7839458b56a67eef4bd73, type: 3}
       propertyPath: playersLostMessage
       value: 
