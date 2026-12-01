@@ -1,3 +1,5 @@
 ﻿C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(550,5): warning MSB8028: The intermediate directory (Debug\) contains files shared from another project (Lab1.vcxproj).  This can lead to incorrect clean and rebuild behavior.
   MainGame.cpp
+  main.cpp
+  Generating Code...
   Lab2.vcxproj -> E:\GCU Undergrad\Personal-repo\Debug\Lab2.exe

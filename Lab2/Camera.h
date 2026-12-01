@@ -23,6 +23,28 @@ public:
 		return this->pos;
 	}
 
+	glm::vec3 getForward()
+	{
+		return this->forward;
+	}
+
+	glm::vec3 getRight()
+	{
+		right = glm::normalize(glm::cross(up, forward));
+		return this->right;
+	}
+
+	glm::vec3 getLeft()
+	{
+		left = -right;
+		return this->left;
+	}
+
+	glm::vec3 getUp()
+	{
+		return this->up;
+	}
+
 	inline glm::mat4 getViewProjection() const
 	{
 		return projection * glm::lookAt(pos, pos + forward, up);
@@ -103,6 +125,8 @@ private:
 	glm::vec3 pos;
 	glm::vec3 forward;
 	glm::vec3 up;
+	glm::vec3 right;
+	glm::vec3 left;
 };
 
 
