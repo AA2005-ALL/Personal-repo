@@ -297,7 +297,7 @@ public class NetworkGameManager : NetworkBehaviour
         player.PlayerName = playerName;
         player.Score = score;
 
-        Debug.Log($"Updated player {clientId}: " + $"{player.PlayerName}, Score: {player.Score}");
+        //Debug.Log($"Updated player {clientId}: " + $"{player.PlayerName}, Score: {player.Score}");
     }
 
 

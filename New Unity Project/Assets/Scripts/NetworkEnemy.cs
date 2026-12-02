@@ -156,6 +156,8 @@ public class NetworkEnemy : NetworkBehaviour
         return nearest;
     }
 
+
+
     public bool TakeDamage(int damage)
     {
         if (!IsServer || Health.Value <= 0)

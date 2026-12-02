@@ -7,6 +7,8 @@ public class TankEnemy : NetworkBehaviour
 
     public NetworkVariable<int> Health = new NetworkVariable<int>(130);
 
+    private NetworkVariable<float> attackCooldown = new NetworkVariable<float>(3.0f);
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -18,6 +20,8 @@ public class TankEnemy : NetworkBehaviour
         {
             return;
         }
+
+        attackCooldown.Value -= Time.fixedDeltaTime;
 
         PlayerNetworkData target = FindNearestPlayer();
 
@@ -36,11 +40,11 @@ public class TankEnemy : NetworkBehaviour
 
         transform.rotation = Quaternion.RotateTowards(transform.rotation, rotationToTarget, 90);
 
-        float attackingDistance = 100f;
+        float attackingDistance = 20f;
 
-        if (Vector3.Distance(transform.position, target.transform.position) <= attackingDistance)
+        if (Vector3.Distance(transform.position, target.transform.position) <= attackingDistance && attackCooldown.Value <= 0)
         {
-            //Debug.Log("Should shoot " + " This is my ammo in clip: " + ammoInClip.Value + " This is my total ammo remaining: " + totalAmmoRemaining.Value);
+            Attack();
         }
 
         rb.MovePosition(rb.position + direction * moveSpeed * Time.fixedDeltaTime);
@@ -102,5 +106,15 @@ public class TankEnemy : NetworkBehaviour
         }
 
         return false;
+    }
+
+    private void Attack()
+    {
+        Debug.Log("Can attack");
+        PlayerNetworkData target = FindNearestPlayer();
+
+        target.TakeDamage(40);
+
+        attackCooldown.Value = 3.0f;
     }
 }

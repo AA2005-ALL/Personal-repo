@@ -3,32 +3,39 @@
   "WorkspaceRootPath": "E:\\GCU Undergrad\\Personal-repo\\New Unity Project\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\gcu undergrad\\personal-repo\\new unity project\\assets\\scripts\\grenadeexplosion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\grenadeexplosion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\gcu undergrad\\personal-repo\\new unity project\\assets\\scripts\\movingbarricade.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\movingbarricade.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\gcu undergrad\\personal-repo\\new unity project\\assets\\scripts\\networkenemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\networkenemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\HND Games Development\\Block 3\\Graded Unit 2\\Main copy of game (Aiden Allan)\\Stretchy Steve (Main Copy)\\Assets\\Scripts\\Enemies\\Triterrortops\\Triterrortop behaviour.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\gcu undergrad\\personal-repo\\new unity project\\assets\\scripts\\tankenemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\tankenemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\gcu undergrad\\personal-repo\\new unity project\\assets\\scripts\\ammopickup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ammopickup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\gcu undergrad\\personal-repo\\new unity project\\assets\\scripts\\playernetworkdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playernetworkdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\gcu undergrad\\personal-repo\\new unity project\\assets\\scripts\\networkgamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\networkgamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\gcu undergrad\\personal-repo\\new unity project\\assets\\scripts\\playernetworkdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playernetworkdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\gcu undergrad\\personal-repo\\new unity project\\assets\\scripts\\grenadeexplosion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\grenadeexplosion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\gcu undergrad\\personal-repo\\new unity project\\assets\\scripts\\ammopickup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ammopickup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\gcu undergrad\\personal-repo\\new unity project\\assets\\scripts\\netwrokprojectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\netwrokprojectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\gcu undergrad\\personal-repo\\new unity project\\assets\\scripts\\networkenemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\networkenemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\gcu undergrad\\personal-repo\\new unity project\\assets\\scripts\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -58,17 +65,17 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "NetworkGameManager.cs",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\New Unity Project\\Assets\\Scripts\\NetworkGameManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\NetworkGameManager.cs",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\New Unity Project\\Assets\\Scripts\\NetworkGameManager.cs",
               "RelativeToolTip": "Assets\\Scripts\\NetworkGameManager.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADcAAABIAAAAAAAAAA==",
+              "ViewState": "AgIAALkAAAAAAAAAAADgvysBAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-26T13:47:40.733Z",
               "IsPinned": true,
@@ -83,7 +90,7 @@
               "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerNetworkData.cs",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\New Unity Project\\Assets\\Scripts\\PlayerNetworkData.cs",
               "RelativeToolTip": "Assets\\Scripts\\PlayerNetworkData.cs",
-              "ViewState": "AgIAALABAAAAAAAAAADwv08BAAATAAAAAAAAAA==",
+              "ViewState": "AgIAAIQAAAAAAAAAAAAcwAIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-26T15:09:36.602Z",
               "IsPinned": true,
@@ -92,13 +99,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "TankEnemy.cs",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\New Unity Project\\Assets\\Scripts\\TankEnemy.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\TankEnemy.cs",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\New Unity Project\\Assets\\Scripts\\TankEnemy.cs",
               "RelativeToolTip": "Assets\\Scripts\\TankEnemy.cs",
-              "ViewState": "AgIAAE4AAAAAAAAAAAAmwAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAGgAAAAAAAAAAAAAwBcAAAA0AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-30T20:01:55.162Z",
               "IsPinned": true,
@@ -107,13 +114,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 1,
               "Title": "NetworkEnemy.cs",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\New Unity Project\\Assets\\Scripts\\NetworkEnemy.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\NetworkEnemy.cs",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\New Unity Project\\Assets\\Scripts\\NetworkEnemy.cs",
               "RelativeToolTip": "Assets\\Scripts\\NetworkEnemy.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIIAAAAvAAAAAAAAAA==",
+              "ViewState": "AgIAAI8AAAAAAAAAAAAAAJ4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-27T22:29:13.129Z",
               "IsPinned": true,
@@ -122,13 +129,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 6,
               "Title": "grenadeExplosion.cs",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\New Unity Project\\Assets\\Scripts\\grenadeExplosion.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\grenadeExplosion.cs",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\New Unity Project\\Assets\\Scripts\\grenadeExplosion.cs",
               "RelativeToolTip": "Assets\\Scripts\\grenadeExplosion.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAF0AAAAAAAAAAAAgwBAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-26T13:21:52.542Z",
               "IsPinned": true,
@@ -137,7 +144,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 8,
               "Title": "NetwrokProjectile.cs",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\New Unity Project\\Assets\\Scripts\\NetwrokProjectile.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\NetwrokProjectile.cs",
@@ -147,12 +154,11 @@
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-30T20:24:07.756Z",
               "IsPinned": true,
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 7,
               "Title": "ammoPickUp.cs",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\New Unity Project\\Assets\\Scripts\\ammoPickUp.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ammoPickUp.cs",
@@ -162,12 +168,40 @@
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-26T14:21:15.358Z",
               "IsPinned": true,
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "movingBarricade.cs",
+              "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\New Unity Project\\Assets\\Scripts\\movingBarricade.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\movingBarricade.cs",
+              "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\New Unity Project\\Assets\\Scripts\\movingBarricade.cs",
+              "RelativeToolTip": "Assets\\Scripts\\movingBarricade.cs",
+              "ViewState": "AgIAACkAAAAAAAAAAAA7wAgAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T17:06:06.604Z",
+              "IsPinned": true,
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 2,
+              "Title": "Triterrortop behaviour.cs",
+              "DocumentMoniker": "E:\\HND Games Development\\Block 3\\Graded Unit 2\\Main copy of game (Aiden Allan)\\Stretchy Steve (Main Copy)\\Assets\\Scripts\\Enemies\\Triterrortops\\Triterrortop behaviour.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\HND Games Development\\Block 3\\Graded Unit 2\\Main copy of game (Aiden Allan)\\Stretchy Steve (Main Copy)\\Assets\\Scripts\\Enemies\\Triterrortops\\Triterrortop behaviour.cs",
+              "ToolTip": "E:\\HND Games Development\\Block 3\\Graded Unit 2\\Main copy of game (Aiden Allan)\\Stretchy Steve (Main Copy)\\Assets\\Scripts\\Enemies\\Triterrortops\\Triterrortop behaviour.cs",
+              "RelativeToolTip": "..\\..\\..\\HND Games Development\\Block 3\\Graded Unit 2\\Main copy of game (Aiden Allan)\\Stretchy Steve (Main Copy)\\Assets\\Scripts\\Enemies\\Triterrortops\\Triterrortop behaviour.cs",
+              "ViewState": "AgIAALsBAAAAAAAAAAAAANYBAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T18:11:40.525Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
               "Title": "PlayerController.cs",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\New Unity Project\\Assets\\Scripts\\PlayerController.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerController.cs",
@@ -176,12 +210,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-27T22:57:21.135Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 10,
               "Title": "CameraFollow.cs",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\New Unity Project\\Assets\\Scripts\\CameraFollow.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\CameraFollow.cs",
@@ -190,12 +223,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-27T20:44:26.512Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 11,
               "Title": "ChatManager.cs",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\New Unity Project\\Assets\\Scripts\\ChatManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ChatManager.cs",
@@ -204,12 +236,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-26T15:09:19.18Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 12,
               "Title": "PredictedProjectile.cs",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\New Unity Project\\Assets\\Scripts\\PredictedProjectile.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\PredictedProjectile.cs",
@@ -222,7 +253,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 13,
               "Title": "muzzleFlashDespawner.cs",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\New Unity Project\\Assets\\Scripts\\muzzleFlashDespawner.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\muzzleFlashDespawner.cs",
