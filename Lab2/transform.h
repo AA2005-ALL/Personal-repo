@@ -41,6 +41,31 @@ public:
 	inline void SetPos(glm::vec3& pos) { this->pos = pos; } // setters
 	inline void SetRot(glm::vec3& rot) { this->rot = rot; }
 	inline void SetScale(glm::vec3& scale) { this->scale = scale; }
+
+	glm::vec3 getForward() const
+	{
+		glm::mat4 Rot = glm::rotate(rot.x, glm::vec3(1, 0, 0)) * glm::rotate(rot.y, glm::vec3(0, 1, 0)) * glm::rotate(rot.z, glm::vec3(0, 0, 1));
+		return glm::normalize(glm::vec3(Rot * glm::vec4(0, 0, -1, 0)));;
+	}
+
+	glm::vec3 getRight() const
+	{
+		glm::mat4 Rot = glm::rotate(rot.x, glm::vec3(1, 0, 0)) * glm::rotate(rot.y, glm::vec3(0, 1, 0)) * glm::rotate(rot.z, glm::vec3(0, 0, 1));
+		return glm::normalize(glm::vec3(Rot * glm::vec4(1, 0, 0, 0)));
+	}
+
+	glm::vec3 getLeft() const
+	{
+		glm::mat4 Rot = glm::rotate(rot.x, glm::vec3(1, 0, 0)) * glm::rotate(rot.y, glm::vec3(0, 1, 0)) * glm::rotate(rot.z, glm::vec3(0, 0, 1));
+		return glm::normalize(glm::vec3(Rot * glm::vec4(-1, 0, 0, 0)));
+	}
+
+	glm::vec3 getUp() const
+	{
+		glm::mat4 Rot = glm::rotate(rot.x, glm::vec3(1, 0, 0)) * glm::rotate(rot.y, glm::vec3(0, 1, 0)) * glm::rotate(rot.z, glm::vec3(0, 0, 1));
+		return glm::normalize(glm::vec3(Rot * glm::vec4(0, 1, 0, 0)));
+	}
+
 protected:
 private:
 	glm::vec3 pos;

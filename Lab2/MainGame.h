@@ -43,6 +43,11 @@ struct Plane
 		normal = glm::normalize(N);
 		distance = glm::dot(normal, point);
 	}
+
+	float getSignedDistanceToPlane(const glm::vec3& point) const
+	{
+		return glm::dot(normal, point) - distance;
+	}
 };
 
 struct Frustum
@@ -63,79 +68,66 @@ struct Volume
 		const Transform& modelTransform) const = 0;
 };
 
-//Frustum createFrustumFromCamera(Camera& cam, float aspect, float fovY, float zNear, float zFar)
-//{
-//	Frustum frustum;
-//	const float halfVSide = zFar * tanf(fovY * .5f);
-//	const float halfHSide = halfVSide * aspect;
-//	const glm::vec3 frontMultFar = zFar * cam.getForward();
-//
-//	frustum.nearFace = { cam.getPos() + zNear * cam.getForward(), cam.getForward()};
-//	frustum.farFace = { cam.getPos() + frontMultFar, -cam.getForward()};
-//	frustum.rightFace = { cam.getPos(), glm::normalize(glm::cross(frontMultFar - cam.getRight() * halfHSide, cam.getUp())) };
-//	frustum.leftFace = { cam.getPos(), glm::cross(cam.getUp(),frontMultFar + cam.getRight() * halfHSide)};
-//	frustum.topFace = { cam.getPos(), glm::cross(cam.getRight(), frontMultFar - cam.getUp() * halfVSide)};
-//	frustum.bottomFace = { cam.getPos(), glm::cross(frontMultFar + cam.getUp() * halfVSide, cam.getRight())};
-//
-//	return frustum;
-//}
 
+struct AABB : public Volume
+{
+	glm::vec3 center{ 0.f, 0.f, 0.f };
+	glm::vec3 extents{ 0.f, 0.f, 0.f };
 
-//struct AABB : public BoundingVolume
-//{
-//	glm::vec3 center{ 0.f, 0.f, 0.f };
-//	glm::vec3 extents{ 0.f, 0.f, 0.f };
-//
-//	AABB(const glm::vec3& min, const glm::vec3& max)
-//		: BoundingVolume{},
-//		center{ (max + min) * 0.5f },
-//		extents{ max.x - center.x, max.y - center.y, max.z - center.z }
-//	{
-//	}
-//
-//	AABB(const glm::vec3& inCenter, float iI, float iJ, float iK)
-//		: BoundingVolume{}, center{ inCenter }, extents{ iI, iJ, iK }
-//	{
-//	}
-//};
-//
-//bool isOnFrustum(const Frustum& camFrustum, const Transform& transform) const final
-//{
-//	//Get global scale thanks to our transform
-//	const glm::vec3 globalCenter{ transform.getModelMatrix() * glm::vec4(center, 1.f) };
-//
-//	// Scaled orientation
-//	const glm::vec3 right = transform.getRight() * extents.x;
-//	const glm::vec3 up = transform.getUp() * extents.y;
-//	const glm::vec3 forward = transform.getForward() * extents.z;
-//
-//	const float newIi = std::abs(glm::dot(glm::vec3{ 1.f, 0.f, 0.f }, right)) +
-//		std::abs(glm::dot(glm::vec3{ 1.f, 0.f, 0.f }, up)) +
-//		std::abs(glm::dot(glm::vec3{ 1.f, 0.f, 0.f }, forward));
-//
-//	const float newIj = std::abs(glm::dot(glm::vec3{ 0.f, 1.f, 0.f }, right)) +
-//		std::abs(glm::dot(glm::vec3{ 0.f, 1.f, 0.f }, up)) +
-//		std::abs(glm::dot(glm::vec3{ 0.f, 1.f, 0.f }, forward));
-//
-//	const float newIk = std::abs(glm::dot(glm::vec3{ 0.f, 0.f, 1.f }, right)) +
-//		std::abs(glm::dot(glm::vec3{ 0.f, 0.f, 1.f }, up)) +
-//		std::abs(glm::dot(glm::vec3{ 0.f, 0.f, 1.f }, forward));
-//
-//	//We not need to divise scale because it's based on the half extention of the AABB
-//	const AABB globalAABB(globalCenter, newIi, newIj, newIk);
-//
-//	return (globalAABB.isOnOrForwardPlane(camFrustum.leftFace) &&
-//		globalAABB.isOnOrForwardPlane(camFrustum.rightFace) &&
-//		globalAABB.isOnOrForwardPlane(camFrustum.topFace) &&
-//		globalAABB.isOnOrForwardPlane(camFrustum.bottomFace) &&
-//		globalAABB.isOnOrForwardPlane(camFrustum.nearFace) &&
-//		globalAABB.isOnOrForwardPlane(camFrustum.farFace));
-//};
-//
-//bool isOnOrForwardPlane(const Plane& plane) const
-//{
-//	return plane.getSignedDistanceToPlane(center) > -radius;
-//}
+	AABB() = default;
+
+	AABB(const glm::vec3& min, const glm::vec3& max)
+		: Volume{},
+		center{ (max + min) * 0.5f },
+		extents{ max.x - center.x, max.y - center.y, max.z - center.z }
+	{
+	}
+
+	AABB(const glm::vec3& inCenter, float iI, float iJ, float iK)
+		: Volume{}, center{ inCenter }, extents{ iI, iJ, iK }
+	{
+	}
+
+	bool isOnOrForwardPlane(const Plane& plane) const
+	{
+		float radius = extents.x * abs(plane.normal.x) + extents.y * abs(plane.normal.y) + extents.z * abs(plane.normal.z);
+		return plane.getSignedDistanceToPlane(center) >= -radius;
+	}
+
+	bool isOnFrustum(const Frustum& camFrustum, const Transform& transform) const override
+	{
+		//Get global scale thanks to our transform
+		const glm::vec3 globalCentre(transform.GetModel() * glm::vec4(center, 1.f));
+
+		// Scaled orientation
+		const glm::vec3 right = transform.getRight() * extents.x;
+		const glm::vec3 up = transform.getUp() * extents.y;
+		const glm::vec3 forward = transform.getForward() * extents.z;
+
+		const float newIi = std::abs(glm::dot(glm::vec3{ 1.f, 0.f, 0.f }, right)) +
+			std::abs(glm::dot(glm::vec3{ 1.f, 0.f, 0.f }, up)) +
+			std::abs(glm::dot(glm::vec3{ 1.f, 0.f, 0.f }, forward));
+
+		const float newIj = std::abs(glm::dot(glm::vec3{ 0.f, 1.f, 0.f }, right)) +
+			std::abs(glm::dot(glm::vec3{ 0.f, 1.f, 0.f }, up)) +
+			std::abs(glm::dot(glm::vec3{ 0.f, 1.f, 0.f }, forward));
+
+		const float newIk = std::abs(glm::dot(glm::vec3{ 0.f, 0.f, 1.f }, right)) +
+			std::abs(glm::dot(glm::vec3{ 0.f, 0.f, 1.f }, up)) +
+			std::abs(glm::dot(glm::vec3{ 0.f, 0.f, 1.f }, forward));
+
+		//We do not need to divise scale because it's based on the half extention of the AABB
+		const AABB globalAABB(globalCentre, newIi, newIj, newIk);
+
+		//Checks each face to see if its on or forward plane
+		return (globalAABB.isOnOrForwardPlane(camFrustum.leftFace) &&
+			globalAABB.isOnOrForwardPlane(camFrustum.rightFace) &&
+			globalAABB.isOnOrForwardPlane(camFrustum.topFace) &&
+			globalAABB.isOnOrForwardPlane(camFrustum.bottomFace) &&
+			globalAABB.isOnOrForwardPlane(camFrustum.nearFace) &&
+			globalAABB.isOnOrForwardPlane(camFrustum.farFace));
+	}
+};
 
 class MainGame
 {
@@ -154,7 +146,6 @@ private:
 	void drawExplosion();
 	float gridExtent();
 	void placeCamera();
-	void setMode(DrawMode newMode);
 	int gridSide();
 	void layoutGrid();
 	void initGpuBuffers();
@@ -163,10 +154,6 @@ private:
 	void drawGame();
 
 	void updateCameraBuffer();
-	void updateTransforms();               // mode 1
-	void uploadTransforms();               // mode 1
-	void dispatchMove();                   // mode 2
-	void drawInstanced();
 
 	void beginTimer(GLuint* queries);
 	void endTimer();
@@ -178,9 +165,9 @@ private:
 	Mesh mesh1;            // ball
 	Mesh waterBomb;
 	Transform waterBombTransform;
+	std::vector<Transform> objTransforms;
+	std::vector<AABB> aabbColliders;
 	Camera myCamera;
-	Shader instancedShader; // instanced.vert: model[gl_InstanceID] from the SSBO
-	Shader moveShader;      // move.comp
 	Skybox skybox;
 	Shader eMapping;
 	Shader geoShader;

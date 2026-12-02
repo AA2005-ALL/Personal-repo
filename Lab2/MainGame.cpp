@@ -3,11 +3,10 @@
 #include <iostream>
 #include <cmath>
 
-static const int START_OBJECT_COUNT = 100;
+static const int START_OBJECT_COUNT = 3;
 static const int MIN_OBJECT_COUNT = 100;
 static const int MAX_OBJECT_COUNT = 10000;   // immutable storage cannot grow, so allocate the ceiling
 static const float GRID_SPACING = 2.0f;
-static const float OBJECT_SCALE = 0.6f;        // same 0.6 in move.comp
 static const int FRAMES_PER_TIMING_PRINT = 60;
 
 static const GLuint CAMERA_BINDING = 0;
@@ -16,11 +15,6 @@ static const GLuint POSITION_BINDING = 3;      // "binding = 3" in move.comp
 static const GLuint VELOCITY_BINDING = 4;      // "binding = 4" in move.comp
 
 static const int LOCAL_SIZE = 64;              // invocations per workgroup, local_size_x in move.comp
-
-// the box the objects bounce in: x and z within +-halfSide, y from 0 to BOX_HEIGHT
-static const float BOX_HEIGHT = 40.0f;
-static const float MIN_SPEED = 2.0f;
-static const float MAX_SPEED = 6.0f;
 
 // small LCG so every run starts the same
 static const unsigned int RANDOM_SEED = 12345u;
@@ -48,13 +42,23 @@ static float nextRandom01(unsigned int& state)
 	return (float)(state >> 8) / 16777216.0f;
 }
 
-static float nextVelocityComponent(unsigned int& state)
+Frustum createFrustumFromCamera(Camera& cam, float aspect, float fovY, float zNear, float zFar)
 {
-	float speed = MIN_SPEED + (MAX_SPEED - MIN_SPEED) * nextRandom01(state);
-	if (nextRandom01(state) < 0.5f)
-		speed = -speed;
-	return speed;
+	Frustum frustum;
+	const float halfVSide = zFar * tanf(fovY * .5f);
+	const float halfHSide = halfVSide * aspect;
+	const glm::vec3 frontMultFar = zFar * cam.getForward();
+
+	frustum.nearFace = { cam.getPos() + zNear * cam.getForward(), cam.getForward() };
+	frustum.farFace = { cam.getPos() + frontMultFar, -cam.getForward() };
+	frustum.rightFace = { cam.getPos(), glm::normalize(glm::cross(frontMultFar - cam.getRight() * halfHSide, cam.getUp())) };
+	frustum.leftFace = { cam.getPos(), glm::normalize(glm::cross(cam.getUp(),frontMultFar + cam.getRight() * halfHSide)) };
+	frustum.topFace = { cam.getPos(), glm::normalize(glm::cross(cam.getRight(), frontMultFar - cam.getUp() * halfVSide)) };
+	frustum.bottomFace = { cam.getPos(), glm::normalize(glm::cross(frontMultFar + cam.getUp() * halfVSide, cam.getRight())) };
+
+	return frustum;
 }
+
 
 MainGame::MainGame()
 {
@@ -107,26 +111,17 @@ void MainGame::initSystems()
 
 	mesh1.loadModel("..\\res\\sphere.obj");
 	waterBomb.loadModel("..\\res\\mine.obj");
-	waterBombTransform.GetModel();
 	explodingTexture.load("..\\res\\Paper.jpg");
 	waterTexture.load("..\\res\\water2.jpg");
 	waterFoamTexture.load("..\\res\\waterFoamTexture.png");
-	eMappingTexture.load("..\\res\\bomb.jpg");
-	instancedShader.init("..\\res\\instanced.vert", "..\\res\\object.frag");
+	eMappingTexture.load("..\\res\\Paper.jpg");
 	terrainDrawShader.init("..\\res\\terrain.vert", "..\\res\\object.frag");
 	eMapping.init("..\\Lab2\\eMapping.vert", "..\\Lab2\\eMapping.frag");
 	geoShader.initGeo("..\\res\\shaderGeoText.vert", "..\\res\\shaderGeoText.geom", "..\\res\\shaderGeoText.frag");
 
 	waterFoamTexture.Bind(3);
 	waterTexture.Bind(4);
-
-	//moveShader.initCompute("..\\res\\move.comp");
 	terrainCompShader.initCompute("..\\res\\terrain.comp");
-	//moveTimeLoc = glGetUniformLocation(moveShader.getID(), "time");
-	//moveDtLoc = glGetUniformLocation(moveShader.getID(), "dt");
-	//moveCountLoc = glGetUniformLocation(moveShader.getID(), "objectCount");
-	//moveHalfSideLoc = glGetUniformLocation(moveShader.getID(), "halfSide");
-	//moveBoxHeightLoc = glGetUniformLocation(moveShader.getID(), "boxHeight");
 	terrainTimeLoc = glGetUniformLocation(terrainCompShader.getID(), "time");
 
 	std::vector<std::string> faces
@@ -141,11 +136,9 @@ void MainGame::initSystems()
 	skybox.init(faces);
 
 	initGpuBuffers();   // before layoutGrid, which uploads into them
-	//layoutGrid();
+	layoutGrid();
 	placeCamera();
 
-	waterBombTransform.SetPos(glm::vec3(0, 0, 0));
-	waterBombTransform.SetScale(glm::vec3(5.0, 5.0, 5.0));
 	
 #ifdef _DEBUG
 	std::cout << "DEBUG build: the CPU matrix loop is ~100x slower than Release. Measure in Release." << std::endl;
@@ -209,6 +202,32 @@ float MainGame::gridExtent()
 	return extent;
 }
 
+void MainGame::layoutGrid()
+{
+	objTransforms.resize(objectCount);
+	aabbColliders.resize(objectCount); 
+
+	int side = gridSide(); 
+
+	int index = 0; 
+
+	for (int z = 0; z < side && index < objectCount; z++)
+	{
+		for (int x = 0; x < side && index < objectCount; x++)
+		{
+			float posX = (x - side * 0.5f) * GRID_SPACING;
+			float posZ = (z - side * 0.5f) * GRID_SPACING;
+
+			objTransforms[index].SetPos(glm::vec3(posX, 0.0f, posZ));
+			objTransforms[index].SetScale(glm::vec3(5.0f));
+
+			aabbColliders[index] = AABB(glm::vec3(0.0f), 5.0f, 5.0f, 5.0f);
+
+			++index;
+		}
+	}
+}
+
 void MainGame::placeCamera()
 {
 	float extent = gridExtent();
@@ -216,48 +235,10 @@ void MainGame::placeCamera()
 	myCamera.setLook(glm::vec3(0.0f, 0.0f, 0.0f));
 }
 
-// mode 2 moves the positions on the GPU, so a mode change starts the grid again
-void MainGame::setMode(DrawMode newMode)
-{
-	mode = newMode;
-	//layoutGrid();
-}
-
 int MainGame::gridSide()
 {
 	return (int)ceilf(sqrtf((float)objectCount));
 }
-
-// Square grid on the XZ plane, centred on the origin. 10,000 objects is 100 x 100.
-// The only upload of positions and velocities. After this the compute shader owns them.
-//void MainGame::layoutGrid()
-//{
-//	positions.resize(MAX_OBJECT_COUNT);
-//	velocities.resize(MAX_OBJECT_COUNT);
-//	transforms.resize(MAX_OBJECT_COUNT);
-//
-//	// mode 2 starts at random heights so the balls are not all on the floor
-//	const bool scatterHeight = (mode != DrawMode::CPU_UPDATE);
-//	const int side = gridSide();
-//	unsigned int randomState = RANDOM_SEED;
-//	for (int i = 0; i < objectCount; i++)
-//	{
-//		int x = i % side - side / 2;
-//		int z = i / side - side / 2;
-//		float y = 0.0f;
-//		if (scatterHeight)
-//			y = nextRandom01(randomState) * BOX_HEIGHT;
-//		positions[i] = glm::vec4(x * GRID_SPACING, y, z * GRID_SPACING, 0.0f);
-//
-//		float vx = nextVelocityComponent(randomState);
-//		float vy = nextVelocityComponent(randomState);
-//		float vz = nextVelocityComponent(randomState);
-//		velocities[i] = glm::vec4(vx, vy, vz, 0.0f);
-//	}
-//
-//	glNamedBufferSubData(positionSSBO, 0, objectCount * sizeof(glm::vec4), positions.data());
-//	glNamedBufferSubData(velocitySSBO, 0, objectCount * sizeof(glm::vec4), velocities.data());
-//}
 
 void MainGame::initGpuBuffers()
 {
@@ -303,7 +284,6 @@ void MainGame::drawWaterMine()
 {
 	eMapping.Bind();
 	eMappingTexture.Bind(0);
-	eMapping.setMat4("model", waterBombTransform.GetModel());
 	eMapping.setMat4("view", myCamera.getView());
 	eMapping.setMat4("projection", myCamera.getProjection());
 	eMapping.setVec3("cameraPos", myCamera.getPos());
@@ -319,7 +299,7 @@ void MainGame::drawExplosion()
 	geoShader.setMat4("transform", myCamera.getViewProjection());
 	geoShader.setFloat("time", counter);
 	geoShader.setInt("sampleTexture", 0);
-	waterBomb.draw();
+	mesh1.draw();
 }
 
 void MainGame::drawTerrain()
@@ -381,16 +361,6 @@ void MainGame::recordFrameTime()
 			<< "  frame " << frameMsTotal / framesTimed << " ms" << std::endl;
 		updateMsTotal = submitMsTotal = computeMsTotal = drawMsTotal = frameMsTotal = 0.0;
 		framesTimed = 0;
-
-		// --bench: the first print of a mode includes the switch, keep the second, then move on
-		if (benchmark && ++printsThisMode == 2)
-		{
-			printsThisMode = 0;
-			if (mode == DrawMode::COMPUTE_MOVE)
-				_gameState = GameState::EXIT;
-			else
-				setMode((DrawMode)((int)mode + 1));
-		}
 	}
 }
 
@@ -417,11 +387,6 @@ void MainGame::processInput()
 			if (evnt.key.repeat)   // a held key must not fire again
 				break;
 
-			if (evnt.key.keysym.sym >= SDLK_1 && evnt.key.keysym.sym <= SDLK_2)
-			{
-				setMode((DrawMode)(evnt.key.keysym.sym - SDLK_1 + 1));
-			}
-
 			if (evnt.key.keysym.sym == SDLK_t)
 			{
 				terrainOn = !terrainOn;
@@ -430,9 +395,27 @@ void MainGame::processInput()
 
 			if (evnt.key.keysym.sym == SDLK_UP)
 			{
-				const bool up = (evnt.key.keysym.sym == SDLK_UP);
-				//myCamera.MoveForward(5.0f);
-				placeCamera();
+				myCamera.MoveForward(5.0f);
+			}
+
+			if (evnt.key.keysym.sym == SDLK_DOWN)
+			{
+				myCamera.MoveBack(5.0f);
+			}
+
+			if (evnt.key.keysym.sym == SDLK_RIGHT)
+			{
+				myCamera.MoveRight(5.0f);
+			}
+
+			if (evnt.key.keysym.sym == SDLK_LEFT)
+			{
+				myCamera.MoveLeft(5.0f);
+			}
+
+			if (evnt.key.keysym.sym == SDLK_a)
+			{
+				myCamera.RotateY(180);
 			}
 			break;
 		}
@@ -443,12 +426,15 @@ void MainGame::drawGame()
 {
 	_gameDisplay.clearDisplay(0.8f, 0.8f, 0.8f, 1.0f);
 
-	// update: CPU time making the per-object data. Mode 1 the loop, mode 2 the dispatch.
+	float aspect = (float)_gameDisplay.getWidth() / _gameDisplay.getHeight();
+
+	Frustum camFrustum = createFrustumFromCamera(myCamera, aspect, glm::radians(CAMERA_FOV), 0.1f, CAMERA_FAR);
+
+
 	Uint64 t0 = SDL_GetPerformanceCounter();
 	updateCameraBuffer();
-	beginTimer(computeTimer); // nothing is dispatched in mode 1, so it reads ~0
+	beginTimer(computeTimer);
 
-	// after the switch (mode), before endTimer()
 	if (terrainOn)
 	{
 		dispatchTerrain();
@@ -462,7 +448,6 @@ void MainGame::drawGame()
 	glBindTexture(GL_TEXTURE_CUBE_MAP, skybox.textureID);
 	skybox.draw(&myCamera);
 
-	// after the switch (mode), before endTimer()
 	if (terrainOn)
 	{
 		drawTerrain();
@@ -471,8 +456,23 @@ void MainGame::drawGame()
 	// submit: CPU time to issue the draw, not to run it. Mode 1 also issues its upload here.
 	Uint64 t1 = SDL_GetPerformanceCounter();
 
-	drawWaterMine();
-	drawExplosion();
+	for (int i = 0; i < objectCount; i++)
+	{
+		//Checks if the current object in the loop is within the bounds of the camera frustum
+		if (aabbColliders[i].isOnFrustum(camFrustum, objTransforms[i]))
+		{
+			drawWaterMine();
+			eMapping.setMat4("model", waterBombTransform.GetModel());
+			drawExplosion();
+		}
+
+		//Culls anything outside the frustum
+		else
+		{
+			std::cout << "These objs are culled" << std::endl;
+		}
+	}
+
 	submitMsTotal += msSince(t1);
 	endTimer();
 

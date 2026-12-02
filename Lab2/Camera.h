@@ -13,7 +13,7 @@ public:
 	void initCamera(const glm::vec3& pos, float fov, float aspect, float nearClip, float farClip)
 	{
 		this->pos = pos;
-		this->forward = glm::vec3(0.0f, 0.0f, 1.0f);
+		this->forward = glm::vec3(0.0f, 0.0f, -1.0f);
 		this->up = glm::vec3(0.0f, 1.0f, 0.0f);
 		this->projection = glm::perspective(fov, aspect, nearClip, farClip);
 	}
@@ -30,7 +30,7 @@ public:
 
 	glm::vec3 getRight()
 	{
-		right = glm::normalize(glm::cross(up, forward));
+		right = glm::normalize(glm::cross(forward, up));
 		return this->right;
 	}
 
@@ -83,12 +83,12 @@ public:
 
 	void MoveRight(float amt)
 	{
-		pos += glm::cross(up, forward) * amt;
+		pos += glm::cross(forward, up) * amt;
 	}
 
 	void MoveLeft(float amt)
 	{
-		pos -= glm::cross(up, forward) * amt;
+		pos += glm::cross(up, forward) * amt;
 	}
 
 	void setLook(glm::vec3 modelPos)
@@ -103,7 +103,7 @@ public:
 
 	void Pitch(float angle)
 	{
-		glm::vec3 right = glm::normalize(glm::cross(up, forward));
+		glm::vec3 right = glm::normalize(glm::cross(forward, up));
 
 		forward = glm::vec3(glm::normalize(glm::rotate(angle, right) * glm::vec4(forward, 0.0)));
 		up = glm::normalize(glm::cross(forward, right));
