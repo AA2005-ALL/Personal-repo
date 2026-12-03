@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4611406161794608882}
   - component: {fileID: 1644920716207678374}
   - component: {fileID: -1783587559347263820}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Moving barricade
   m_TagString: Untagged
   m_Icon: {fileID: 0}

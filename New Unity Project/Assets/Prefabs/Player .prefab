@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: -5560464522948856247}
   - component: {fileID: -7365772609706862974}
   - component: {fileID: 9063731319520168454}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: 'Player '
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -57,7 +57,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2740777220
+  GlobalObjectIdHash: 606096280
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -389,12 +389,12 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 120
-  damageDealt:
+  damageDealt: 10
+  currentWeapon:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
-    m_InternalValue: 10
-  currentWeapon: 0
+    m_InternalValue: 0
 --- !u!82 &9063731319520168454
 AudioSource:
   m_ObjectHideFlags: 0
@@ -501,7 +501,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 770727045204811076}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FIrepoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -537,7 +537,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2624163598946133624}
   - component: {fileID: 2090481129371293508}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: PlayerVisuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -633,7 +633,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3595076712314128455}
   - component: {fileID: 8340443330495843706}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: PlayerUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -698,7 +698,7 @@ GameObject:
   - component: {fileID: 5529004071870841123}
   - component: {fileID: 465775837859214032}
   - component: {fileID: 4292005892639039254}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -771,7 +771,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5945800235229201958}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -809,7 +809,7 @@ GameObject:
   - component: {fileID: 266273472614471727}
   - component: {fileID: 6609783798194841034}
   - component: {fileID: 3010124554238718882}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -884,7 +884,7 @@ GameObject:
   - component: {fileID: 108939274417288047}
   - component: {fileID: 2792020853835320123}
   - component: {fileID: 7489897190960730645}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: PlayerAmmo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1020,7 +1020,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6935952249920007895}
   - component: {fileID: 3048949172599899224}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Health Bar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1109,7 +1109,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3675350835512285954}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Handle Slide Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1147,7 +1147,7 @@ GameObject:
   - component: {fileID: 2973812760116514721}
   - component: {fileID: 8203948862347205516}
   - component: {fileID: 2215709481389204921}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: PlayerInfo (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1284,7 +1284,7 @@ GameObject:
   - component: {fileID: 3300518064232979544}
   - component: {fileID: 7697297350218886655}
   - component: {fileID: 3533619566457472291}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1363,6 +1363,10 @@ PrefabInstance:
     - target: {fileID: 5988041559239484091, guid: 6651db80448258744ae7e068aa285218, type: 3}
       propertyPath: m_Name
       value: Indicator
+      objectReference: {fileID: 0}
+    - target: {fileID: 5988041559239484091, guid: 6651db80448258744ae7e068aa285218, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5988041559239484091, guid: 6651db80448258744ae7e068aa285218, type: 3}
       propertyPath: m_IsActive
@@ -1486,6 +1490,10 @@ PrefabInstance:
     - target: {fileID: 4453826245465251871, guid: 443fca0e83a1ec446bbfe853f9f6eed5, type: 3}
       propertyPath: m_Name
       value: Invincible Bubble
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453826245465251871, guid: 443fca0e83a1ec446bbfe853f9f6eed5, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4698643725724510100, guid: 443fca0e83a1ec446bbfe853f9f6eed5, type: 3}
       propertyPath: m_Pivot.x

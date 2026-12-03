@@ -266,6 +266,14 @@ MonoBehaviour:
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 30
   currentWeapon: 0
+  whatIsPlayer:
+    serializedVersion: 2
+    m_Bits: 8
+  whatIsObstacle:
+    serializedVersion: 2
+    m_Bits: 64
+  patrolPoints: []
+  patrolPointIndex: 0
 --- !u!1 &6418264773827536513
 GameObject:
   m_ObjectHideFlags: 0

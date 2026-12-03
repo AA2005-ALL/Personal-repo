@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 using System.Collections;
 using System;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 public class NetworkGameManager : NetworkBehaviour
 {
@@ -30,6 +31,10 @@ public class NetworkGameManager : NetworkBehaviour
     [SerializeField] TextMeshProUGUI enemiesLeftToClearRoundUI;
 
     [SerializeField] TextMeshProUGUI playersLostMessage;
+
+    [SerializeField] TextMeshProUGUI connectedMessage;
+
+    [SerializeField] TextMeshProUGUI disconnectedMessage;
     private bool matchStarted = false;
     public bool MatchStarted => matchStarted;
     private float ammoCooldown;
@@ -50,12 +55,17 @@ public class NetworkGameManager : NetworkBehaviour
 
     NetworkVariable<bool> roundLost = new NetworkVariable<bool>(false);
 
+    NetworkVariable<FixedString64Bytes> connectedMessageString = new NetworkVariable<FixedString64Bytes>("");
+
+    NetworkVariable<FixedString64Bytes> disconnectedMessageString = new NetworkVariable<FixedString64Bytes>("");
     public NetworkList<int> leaderboardScores = new NetworkList<int>();
     public NetworkList<FixedString64Bytes> leaderboardNames = new NetworkList<FixedString64Bytes>();
 
     private List<NetworkEnemy> livingEnemies = new List<NetworkEnemy>();
 
     private string sessionId;
+
+    private const string sessionKey = "PlayerSessionID";
 
     public bool TryGetSavedSession(string sessionId, out PlayerData player)
     {
@@ -64,7 +74,13 @@ public class NetworkGameManager : NetworkBehaviour
 
     private void Awake()
     {
-        sessionId = Guid.NewGuid().ToString();
+        if (!PlayerPrefs.HasKey(sessionKey))
+        {
+            PlayerPrefs.SetString(sessionKey, Guid.NewGuid().ToString());
+            PlayerPrefs.Save();
+        }
+
+        sessionId = PlayerPrefs.GetString(sessionKey);
     }
 
     public string GetSessionId()
@@ -79,7 +95,6 @@ public class NetworkGameManager : NetworkBehaviour
             Debug.Log("Name: " + device);
         }
 
-        sessionId = Guid.NewGuid().ToString();
         ammoCooldown = 3f;
         roundTimerMinutes.OnValueChanged += OnMinutesChanged;
         roundTimerSeconds.OnValueChanged += OnSecondsChanged;
@@ -88,6 +103,8 @@ public class NetworkGameManager : NetworkBehaviour
         enemiesLeftToClearRound.OnValueChanged += OnEnemiesLeftToClearChanged;
         canSpawnTankEnemies.OnValueChanged += OnCanSpawnTankEnemiesChanged;
         roundLost.OnValueChanged += OnRoundLostChanged;
+        connectedMessageString.OnValueChanged += OnConnectedChanged;
+        disconnectedMessageString.OnValueChanged += OndisconnectedChanged;
     }
 
     public override void OnNetworkDespawn()
@@ -99,6 +116,8 @@ public class NetworkGameManager : NetworkBehaviour
         enemiesLeftToClearRound.OnValueChanged -= OnEnemiesLeftToClearChanged;
         canSpawnTankEnemies.OnValueChanged -= OnCanSpawnTankEnemiesChanged;
         roundLost.OnValueChanged -= OnRoundLostChanged;
+        connectedMessageString.OnValueChanged -= OnConnectedChanged;
+        disconnectedMessageString.OnValueChanged -= OndisconnectedChanged;
     }
 
     #region Net variable subscriptions
@@ -135,6 +154,16 @@ public class NetworkGameManager : NetworkBehaviour
     private void OnRoundLostChanged(bool previous, bool current)
     {
         UpdateRoundLossMessage();
+    }
+
+    private void OnConnectedChanged(FixedString64Bytes previous, FixedString64Bytes current)
+    {
+        UpdateConnectedUI();
+    }
+
+    private void OndisconnectedChanged(FixedString64Bytes previous, FixedString64Bytes current)
+    {
+        UpdatedisconnectedUI();
     }
     #endregion
 
@@ -191,7 +220,8 @@ public class NetworkGameManager : NetworkBehaviour
         }
 
         PlayerData player = connectedPlayers[clientId];
-        Debug.Log($"Player {player.PlayerName} registered. " + $"Total players: {connectedPlayers.Count}");
+        //Debug.Log($"Player {player.PlayerName} registered. " + $"Total players: {connectedPlayers.Count}");
+        connectedMessageString.Value = $"{player.PlayerName} has connected. " + $"Total players: {connectedPlayers.Count}";
         CheckAllPlayersReady();
     }
 
@@ -278,6 +308,7 @@ public class NetworkGameManager : NetworkBehaviour
 
             connectedPlayers.Remove(clientId);
             Debug.Log($"Saved disconnected player: {player.PlayerName}, " + $"Score: {player.Score}. Connected: " + $"{connectedPlayers.Count}, Disconnected: " + $"{disconnectedPlayers.Count}");
+            disconnectedMessageString.Value = $"{player.PlayerName} has disconnected. " + $"Total players: {connectedPlayers.Count}";
         }
     }
 
@@ -456,6 +487,16 @@ public class NetworkGameManager : NetworkBehaviour
             playersLostMessage.gameObject.SetActive(false);
         }
     }
+
+    private void UpdateConnectedUI()
+    {
+        connectedMessage.text = connectedMessageString.Value.ToString();
+    }
+
+    private void UpdatedisconnectedUI()
+    {
+        disconnectedMessage.text = disconnectedMessageString.Value.ToString();
+    }
     #endregion
 
     private void spawnTankEnemies()
@@ -531,6 +572,7 @@ public class NetworkGameManager : NetworkBehaviour
 
                 if (networkData != null)
                 {
+                    networkData.PlayerName.Value = savedPlayer.PlayerName;
                     networkData.RestoreScore(savedPlayer.Score);
                 }
 

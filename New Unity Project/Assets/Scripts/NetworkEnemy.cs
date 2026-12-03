@@ -3,7 +3,9 @@ using Unity.Netcode;
 using UnityEngine;
 public class NetworkEnemy : NetworkBehaviour
 {
-    private float moveSpeed = 20f;
+    private int chaseSpeed = 30;
+    private float startWaitTime = 4;
+    private int walkSpeed = 20;
     private Rigidbody2D rb;
 
     [SerializeField] NetworkObject projectilePrefab;
@@ -18,14 +20,36 @@ public class NetworkEnemy : NetworkBehaviour
     public NetworkVariable<int> maxAmmoInClip = new NetworkVariable<int>(30);
     public NetworkVariable<int> ammoInClip = new NetworkVariable<int>(30);
     NetworkVariable<int> totalAmmoRemaining = new NetworkVariable<int>(120);
+
+    NetworkVariable<float> m_WaitTime = new NetworkVariable<float>(4);
+
+    NetworkVariable<int> currentSpeed = new NetworkVariable<int>(9);
     private float nextFireTime;
     public int currentWeapon;
     private int nextShotId;
     private Dictionary<int, PredictedProjectile> predictedShots = new Dictionary<int, PredictedProjectile>();
 
+    private bool isPlayerInRange;
+
+    private float viewRadius = 100;
+    private float viewAngle = 90;
+
+    [SerializeField] private LayerMask whatIsPlayer;
+    [SerializeField] private LayerMask whatIsObstacle;
+
+    [SerializeField] private GameObject[] patrolPoints;
+    [SerializeField] private int patrolPointIndex;
+
+    Vector3 target; 
+
+    Vector2 direction;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        isPlayerInRange = false;
+        patrolPoints = GameObject.FindGameObjectsWithTag("Patrol points");
+        target = patrolPoints[Random.Range(0, patrolPoints.Length)].transform.position;
     }
 
     private void FixedUpdate()
@@ -35,14 +59,7 @@ public class NetworkEnemy : NetworkBehaviour
             return;
         }
 
-        PlayerNetworkData target = FindNearestPlayer();
-
-        if (target == null)
-        {
-            return;
-        }
-
-        Vector2 direction = ((Vector2)target.transform.position - rb.position).normalized;
+        direction = ((Vector2)target - rb.position).normalized;
 
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
@@ -52,15 +69,6 @@ public class NetworkEnemy : NetworkBehaviour
 
         transform.rotation = Quaternion.RotateTowards(transform.rotation, rotationToTarget, 90);
 
-        float shootingDistance = 100f;
-
-        if (Vector3.Distance(transform.position, target.transform.position) <= shootingDistance && ammoInClip.Value != 0 && totalAmmoRemaining.Value != 0)
-        {
-            //Debug.Log("Should shoot " + " This is my ammo in clip: " + ammoInClip.Value + " This is my total ammo remaining: " + totalAmmoRemaining.Value);
-            int shotID = nextShotId++;
-
-            requestFireRpc(firePoint.position, firePoint.rotation, shotID);        
-        }
 
         if(ammoInClip.Value == 0)
         {
@@ -68,7 +76,19 @@ public class NetworkEnemy : NetworkBehaviour
             reloadRPC();
         }
 
-        rb.MovePosition(rb.position + direction * moveSpeed * Time.fixedDeltaTime);
+        EnvironmentView();
+
+        if(isPlayerInRange)
+        {
+            Chasing();
+        }
+
+        else 
+        {
+            Patrolling();
+        }
+
+        rb.MovePosition(rb.position + direction * currentSpeed.Value * Time.fixedDeltaTime);
     }
 
     [Rpc(SendTo.Server)]
@@ -156,7 +176,92 @@ public class NetworkEnemy : NetworkBehaviour
         return nearest;
     }
 
+    void EnvironmentView()
+    {
 
+        //Defines the range for whether a player can be seen or not 
+        Collider2D[] playerInRange = Physics2D.OverlapCircleAll(transform.position, viewRadius, whatIsPlayer);
+
+        for (int i = 0; i < playerInRange.Length; i++)
+        { 
+            Transform playerPos = playerInRange[i].transform;
+
+            //Checks if player is withing the view angle 
+            if (Vector2.Angle(transform.forward, direction) < viewAngle / 2)
+            { 
+                float distanceToPlayer = Vector3.Distance(transform.position, playerPos.position);
+
+                //Checks that there are no obstacles between the enemy and player
+                if (!Physics2D.Raycast(transform.position, direction, distanceToPlayer, whatIsObstacle))
+                {
+                    isPlayerInRange = true;
+                }
+
+                else
+                {
+                    isPlayerInRange = false;
+                }
+            }
+
+            //Checks if the player is far enough away to be out of the enemies view radius
+            if (Vector3.Distance(transform.position, playerPos.position) > viewRadius)
+            { 
+                isPlayerInRange = false;
+            }
+        }
+    }
+
+    private void Patrolling()
+    {
+        currentSpeed.Value = walkSpeed;
+
+        target = patrolPoints[patrolPointIndex].transform.position;
+
+
+        if (Vector3.Distance(transform.position, patrolPoints[patrolPointIndex].transform.position) <= 1)
+        {
+             if (m_WaitTime.Value <= 0)
+             {
+                nextPatrolPoint();
+                m_WaitTime.Value = startWaitTime;
+             }
+             else
+             {
+                m_WaitTime.Value -= Time.deltaTime;
+             }
+        }
+    }
+
+
+    public void nextPatrolPoint()
+    {
+        //Sets the patrolPointIndex to the the next point if the next point is not outwith the length of the index 
+        patrolPointIndex = Random.Range(0, patrolPoints.Length);
+
+        target = patrolPoints[patrolPointIndex].transform.position;
+    }
+
+    void Chasing()
+    {
+        currentSpeed.Value = chaseSpeed;
+
+        PlayerNetworkData nearestPlayer = FindNearestPlayer();
+
+        target = nearestPlayer.transform.position;
+
+        if (m_WaitTime.Value <= 0 && Vector3.Distance(transform.position, nearestPlayer.transform.position) >= 200f)
+        {
+           m_WaitTime.Value = startWaitTime;
+        }
+
+
+        if (Vector3.Distance(transform.position, nearestPlayer.transform.position) <= 80f)
+        {
+            int shotID = nextShotId++;
+
+            requestFireRpc(firePoint.position, firePoint.rotation, shotID);
+        }
+    }
 
     public bool TakeDamage(int damage)
     {

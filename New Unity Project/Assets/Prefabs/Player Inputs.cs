@@ -428,7 +428,7 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""29479a53-8fac-44c7-8fe8-8628727c78e7"",
-                    ""path"": ""<Keyboard>/c"",
+                    ""path"": ""<Keyboard>/backquote"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",

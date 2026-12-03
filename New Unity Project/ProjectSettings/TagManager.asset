@@ -13,14 +13,15 @@ TagManager:
   - Player name
   - Gameplay
   - Spectator
+  - Patrol points
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Player
   - Water
   - UI
-  - 
+  - Obstacle
   - 
   - 
   - 
