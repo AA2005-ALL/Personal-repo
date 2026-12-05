@@ -16,12 +16,14 @@ public class PlayerWeapon : NetworkBehaviour
     [SerializeField] float fireInterval = 0.25f;
 
     [SerializeField] TMP_Text ammoDisplay;
+
+    [SerializeField] TMP_Text grenadeCount;
     public NetworkVariable<int> maxAmmoInClip = new NetworkVariable<int>(30);
     public NetworkVariable<int> ammoInClip = new NetworkVariable<int>(30);
 
     public NetworkVariable<int> grenadeAmount = new NetworkVariable<int>(1);
 
-    NetworkVariable<int> maxGrenadeCount = new NetworkVariable<int>(2);
+    public NetworkVariable<int> maxGrenadeCount = new NetworkVariable<int>(2);
     public NetworkVariable<int> totalAmmoRemaining = new NetworkVariable<int>(120);
 
     public int damageDealt = 10;
@@ -40,12 +42,15 @@ public class PlayerWeapon : NetworkBehaviour
         networkData = GetComponent<PlayerNetworkData>();
         reloadAudio = GetComponent<AudioSource>();
         ammoDisplay = transform.GetChild(0).GetChild(1).GetComponent<TMP_Text>();
+        grenadeCount = transform.GetChild(0).GetChild(2).GetComponent<TMP_Text>();
     }
 
     private void OnAmmoValueChanged(int previousValue, int newValue)
     {
         updateAmmoUI();
     }
+
+ 
 
     private void OnWeaponChanged(int previousWeapon, int newWeapon)
     {
@@ -70,6 +75,7 @@ public class PlayerWeapon : NetworkBehaviour
         totalAmmoRemaining.OnValueChanged += OnAmmoValueChanged;
         maxAmmoInClip.OnValueChanged += OnAmmoValueChanged;
         currentWeapon.OnValueChanged += OnWeaponChanged;
+        grenadeAmount.OnValueChanged += OnAmmoValueChanged;
 
         updateAmmoUI();
     }
@@ -85,6 +91,7 @@ public class PlayerWeapon : NetworkBehaviour
         totalAmmoRemaining.OnValueChanged -= OnAmmoValueChanged;
         maxAmmoInClip.OnValueChanged -= OnAmmoValueChanged;
         currentWeapon.OnValueChanged -= OnWeaponChanged;
+        grenadeAmount.OnValueChanged -= OnAmmoValueChanged;
     }
 
     private void Update()
@@ -217,6 +224,7 @@ public class PlayerWeapon : NetworkBehaviour
     private void updateAmmoUI()
     {
         ammoDisplay.text = ammoInClip.Value.ToString() + "/" + totalAmmoRemaining.Value.ToString();
+        grenadeCount.text = grenadeAmount.Value.ToString();
     }
 
     [Rpc(SendTo.Server)]

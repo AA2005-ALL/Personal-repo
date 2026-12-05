@@ -71,6 +71,12 @@ public class grenadeExplosion : NetworkBehaviour
         rb.MovePosition(rb.position + (Vector2)transform.up * speed * Time.fixedDeltaTime);
     }
 
+    [Rpc(SendTo.ClientsAndHost)]
+    private void playExplosionRPC()
+    {
+        explosionSound.Play();
+    }
+
     IEnumerator waitToExplode()
     {
         yield return new WaitForSeconds(lifetime.Value);
@@ -169,7 +175,7 @@ public class grenadeExplosion : NetworkBehaviour
 
         //Creates explosion particles and players explosion sound
         NetworkObject explosion = Instantiate(explosionPrefab, transform.position, transform.rotation);
-        explosionSound.Play();
+        playExplosionRPC();
         explosion.Spawn();
 
         yield return new WaitForSeconds(despawnTime.Value);

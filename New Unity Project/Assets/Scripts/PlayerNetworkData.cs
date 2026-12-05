@@ -65,7 +65,7 @@ public class PlayerNetworkData : NetworkBehaviour
 
         playerInfoText = GetComponentInChildren<TMP_Text>();
 
-        invincibilityBubble = transform.GetChild(0).GetChild(3).gameObject;
+        invincibilityBubble = transform.GetChild(0).GetChild(4).gameObject;
 
         healthBar = GetComponentInChildren<Slider>();
 
@@ -84,23 +84,20 @@ public class PlayerNetworkData : NetworkBehaviour
         {
             Debug.LogError("No spectator view");
         }
-
-        else
-        {
-            spectatorView = spectatorview.GetComponent<Canvas>();
-            spectatorView.GetComponent<Canvas>().enabled = false;
-        }
+        
 
         if(gameplayview == null)
         {
             Debug.LogError("No gameplay view either");
         }
 
-        else
-        {
-            gameplayView  = gameplayview.GetComponent<Canvas>();
-            gameplayView.GetComponent<Canvas>().enabled = false;
-        }
+        spectatorView = spectatorview.GetComponent<Canvas>();
+        gameplayView  = gameplayview.GetComponent<Canvas>();
+
+        spectatorView.GetComponent<Canvas>().enabled = false;
+        gameplayView.GetComponent<Canvas>().enabled = true;
+        
+       
 
         if(gameManager == null)
         {

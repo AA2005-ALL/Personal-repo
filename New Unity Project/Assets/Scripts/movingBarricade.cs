@@ -64,11 +64,13 @@ public class movingBarricade : NetworkBehaviour
         
         if (Vector3.Distance(transform.position, movePoints[currentPointIndex].transform.position) <= distanceToNextPoint)
         {
+            Debug.Log("Should move to next platform");
             currentPointIndex++;
         }
 
         if(currentPointIndex == movePoints.Length)
         {
+            Debug.Log("Should move to first platform");
             currentPointIndex = 0;
         }
     }

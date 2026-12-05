@@ -291,7 +291,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 11.159973, y: -54.03003}
+  m_AnchoredPosition: {x: 11.160034, y: -54.03003}
   m_SizeDelta: {x: 280.9, y: 50}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &39542618
@@ -3298,7 +3298,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Multiplayer.Tools.NetworkSimulator.Runtime::Unity.Multiplayer.Tools.NetworkSimulator.Runtime.NetworkSimulator
   m_PresetAsset: {fileID: 0}
   m_PresetReference:
-    rid: 8330413676350144596
+    rid: -2
   m_Scenario:
     rid: -2
   m_IsScenarioSettingsFolded: 0
@@ -3308,15 +3308,6 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 8330413676350144596
-      type: {class: NetworkSimulatorPreset, ns: Unity.Multiplayer.Tools.NetworkSimulator.Runtime, asm: Unity.Multiplayer.Tools.NetworkSimulator.Runtime}
-      data:
-        <Name>k__BackingField: None
-        <Description>k__BackingField: 
-        <PacketDelayMs>k__BackingField: 0
-        <PacketJitterMs>k__BackingField: 0
-        <PacketLossInterval>k__BackingField: 0
-        <PacketLossPercent>k__BackingField: 0
 --- !u!1 &1229039344
 GameObject:
   m_ObjectHideFlags: 0
@@ -3589,7 +3580,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 124, y: 63.299988}
+  m_AnchoredPosition: {x: 124, y: 63.30005}
   m_SizeDelta: {x: 344.37, y: 50}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1348121127
@@ -4059,7 +4050,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1322837667776030345, guid: b6741146636cbe949a94c763f58aa854, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.8
+      value: -8.25
       objectReference: {fileID: 0}
     - target: {fileID: 1322837667776030345, guid: b6741146636cbe949a94c763f58aa854, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4092,11 +4083,11 @@ PrefabInstance:
     - target: {fileID: 1644920716207678374, guid: b6741146636cbe949a94c763f58aa854, type: 3}
       propertyPath: 'movePoints.Array.data[0]'
       value: 
-      objectReference: {fileID: 734343419}
+      objectReference: {fileID: 2032631950}
     - target: {fileID: 1644920716207678374, guid: b6741146636cbe949a94c763f58aa854, type: 3}
       propertyPath: 'movePoints.Array.data[1]'
       value: 
-      objectReference: {fileID: 2032631950}
+      objectReference: {fileID: 734343419}
     - target: {fileID: 2530786342958572075, guid: b6741146636cbe949a94c763f58aa854, type: 3}
       propertyPath: m_Constraints
       value: 6
@@ -6195,7 +6186,7 @@ Transform:
   m_GameObject: {fileID: 2032631949}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 332, y: 105, z: -2.8}
+  m_LocalPosition: {x: 332, y: 105, z: -8.25}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8352,6 +8343,10 @@ PrefabInstance:
       propertyPath: disconnectedMessage
       value: 
       objectReference: {fileID: 1836058207}
+    - target: {fileID: 9030753299049036015, guid: 820bbc1fc3f7839458b56a67eef4bd73, type: 3}
+      propertyPath: grenadePickUpPrefab
+      value: 
+      objectReference: {fileID: 8848553526703935106, guid: a160f7a49f09c0c42849dda1411c358e, type: 3}
     - target: {fileID: 9030753299049036015, guid: 820bbc1fc3f7839458b56a67eef4bd73, type: 3}
       propertyPath: 'nameTexts.Array.data[0]'
       value: 

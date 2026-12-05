@@ -20,6 +20,8 @@ public class NetworkGameManager : NetworkBehaviour
     [SerializeField] float enemyRespawnDelay = 3f;
     [SerializeField] List<AudioSource> playerAudioManagers;
     [SerializeField] ammoPickUp ammoPickUpPrefab;
+
+    [SerializeField] grenadePickup grenadePickUpPrefab;
     [SerializeField] Transform[] ammoSpawns;
     [SerializeField] TextMeshProUGUI[] nameTexts;
     [SerializeField] TextMeshProUGUI[] scoreTexts;
@@ -411,15 +413,19 @@ public class NetworkGameManager : NetworkBehaviour
                     livingEnemies[i].GetComponent<NetworkObject>().Despawn();
                 }
 
-                //Despawns all tank enemies so that players don't get killed while waiting to ready up for a new game
-                for (int i = 0; i < livingTankEnemies.Count; i++)
+                if (livingTankEnemies.Count > 0)
                 {
-                    livingTankEnemies[i].GetComponent<NetworkObject>().Despawn();
+                    //Despawns all tank enemies so that players don't get killed while waiting to ready up for a new game
+                    for (int i = 0; i < livingTankEnemies.Count; i++)
+                    {
+                        livingTankEnemies[i].GetComponent<NetworkObject>().Despawn();
+                    }
                 }
 
                 //Sets all players back to not ready so they can restart once everyone is ready
                 for (int i = 0; i < players.Length; i++)
                 {
+                    players[i].IsAlive.Value = true;
                     players[i].IsReady.Value = false;
                     players[i].IsPlaying.Value = false;
                 }
@@ -436,6 +442,7 @@ public class NetworkGameManager : NetworkBehaviour
             {
                 Debug.Log("Extra minute gained");
                 canSpawnTankEnemies.Value = true;
+                spawnGrenadePickUps();
                 maxRoundTimerMinutes.Value++;
             }
 
@@ -629,6 +636,31 @@ public class NetworkGameManager : NetworkBehaviour
 
     }
 
+    private void spawnGrenadePickUps()
+    {
+        if (!NetworkManager.Singleton.IsServer)
+        {
+            return;
+        }
+
+        grenadePickup[] grenadePickups = FindObjectsByType<grenadePickup>(FindObjectsSortMode.None);
+
+        if (grenadePickups.Count() > 1)
+        {
+            return;
+        }
+
+        else
+        {
+            int randomGrenadeSpawn = UnityEngine.Random.Range(0, ammoSpawns.Count());
+
+            grenadePickup grenadeP = Instantiate(grenadePickUpPrefab, ammoSpawns[randomGrenadeSpawn].position, Quaternion.identity);
+
+            grenadeP.GetComponent<NetworkObject>().Spawn();
+        }
+
+    }
+
     public void CheckAllPlayersReady()
     {
         //Ensures this function isn't called at unneccesary moments such as the round already being started or there only being one player
@@ -681,12 +713,12 @@ public class NetworkGameManager : NetworkBehaviour
         }
 
         //Sets all beginning game values and begins spawning enemies
-        if (matchStarted)
+        if (matchStarted && roundLost.Value == false)
         {
             playersLostMessage.gameObject.SetActive(false);
             maxEnemiesLeftToClear.Value = 3;
-            maxRoundTimerMinutes.Value = 1;
-            roundTimerSeconds.Value = 59;
+            maxRoundTimerMinutes.Value = 0;
+            roundTimerSeconds.Value = 10;
             enemiesLeftToClearRound.Value = maxEnemiesLeftToClear.Value;
             roundTimerMinutes.Value = maxRoundTimerMinutes.Value;
             roundCount.Value++;

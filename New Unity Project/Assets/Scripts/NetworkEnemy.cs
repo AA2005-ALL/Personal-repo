@@ -14,6 +14,8 @@ public class NetworkEnemy : NetworkBehaviour
 
     [SerializeField] Transform firePoint;
 
+    private AudioSource painNoise;
+
     [SerializeField] float fireInterval = 0.25f;
     public NetworkVariable<int> Health = new NetworkVariable<int>(30);
 
@@ -50,6 +52,22 @@ public class NetworkEnemy : NetworkBehaviour
         isPlayerInRange = false;
         patrolPoints = GameObject.FindGameObjectsWithTag("Patrol points");
         target = patrolPoints[Random.Range(0, patrolPoints.Length)].transform.position;
+        painNoise = GetComponent<AudioSource>();
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        Health.OnValueChanged += OnHealthchanged;
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        Health.OnValueChanged -= OnHealthchanged;
+    }
+
+    private void OnHealthchanged(int previous, int current)
+    {
+        painNoise.Play();
     }
 
     private void FixedUpdate()
