@@ -25,24 +25,30 @@ public class NetwrokProjectile : NetworkBehaviour
             despawnTime = Time.time + lifetime;
         }
 
-        MatchPredictedProjectile();
+        PlayerNetworkData playerShooter = FindShooter();
+
+
+        //MatchPredictedProjectile();
 
         if (!IsServer && syncedShooterClientId.Value == NetworkManager.LocalClientId)
         {
             projectileVisual.enabled = false;
         }
 
-        if (matchedPredictedProjectile != null)
-        {
-            matchedPredictedProjectile.ConfirmServerDespawn();
-        }
+        //if (matchedPredictedProjectile != null)
+        //{
+        //    matchedPredictedProjectile.SetAuthoritativeTarget(transform);
+        //}
     }
 
     public override void OnNetworkDespawn()
     {
-        if (matchedPredictedProjectile != null)
+        if (IsServer)
         {
-            matchedPredictedProjectile.ConfirmServerDespawn();
+            if (matchedPredictedProjectile != null)
+            {
+                matchedPredictedProjectile.ConfirmServerDespawn();
+            }
         }
     }
 
@@ -149,6 +155,7 @@ public class NetwrokProjectile : NetworkBehaviour
         }
     }
 
+    //Only used to detect if an enemy shot a bullet
     public void Initialise(ulong objectId, int shotId)
     {
         if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsServer)
@@ -157,20 +164,36 @@ public class NetwrokProjectile : NetworkBehaviour
         }
 
         shooterNetworkObjectId = objectId;
-        //syncedShooterObjectId.Value = clientId;
+        syncedShotId.Value = shotId;
+    }
+
+    //Only used to detect if a player shot a bullet 
+    public void InitialiseForPlayer(ulong clientId, ulong objectId, int shotId)
+    {
+        if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsServer)
+        {
+            return;
+        }
+
+        shooterNetworkObjectId = objectId;
+        syncedShooterClientId.Value = clientId;
         syncedShotId.Value = shotId;
     }
 
     private void Update()
     {
-        if (!IsServer)
+        if (!IsServer &&  matchedPredictedProjectile == null)
         {
-            return;
+            MatchPredictedProjectile();
+            //return;
         }
 
-        if (Time.time >= despawnTime)
+        if (IsServer)
         {
-            NetworkObject.Despawn();
+            if (Time.time >= despawnTime)
+            {
+                NetworkObject.Despawn();
+            }
         }
     }
 
@@ -184,7 +207,7 @@ public class NetwrokProjectile : NetworkBehaviour
         rb.MovePosition(rb.position + (Vector2)transform.up * speed * Time.fixedDeltaTime);
     }
 
-    //Uses network object ID instead of client ID to allow enemy shooting logic to be handled
+    //Uses network object ID instead of client ID to allow enemy shooting logic to be handled as well as players
     private PlayerNetworkData FindShooter()
     {
         if (!NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(shooterNetworkObjectId, out NetworkObject shooter))
@@ -205,6 +228,7 @@ public class NetwrokProjectile : NetworkBehaviour
         return shooter.GetComponent<NetworkEnemy>();
     }
 
+    //Ensures that even on high latency the bullets appear where they're actually meant to be
     private void MatchPredictedProjectile()
     {
         if (IsServer)

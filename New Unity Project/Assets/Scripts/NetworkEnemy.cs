@@ -63,6 +63,7 @@ public class NetworkEnemy : NetworkBehaviour
 
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
+        //Applies an offset so the enemy is aiming properly as without it they aimed 90 degrees off.
         float offset = angle - 90;
 
         Quaternion rotationToTarget = Quaternion.Euler(0f, 0f, offset);
@@ -72,10 +73,10 @@ public class NetworkEnemy : NetworkBehaviour
 
         if(ammoInClip.Value == 0)
         {
-            //Debug.Log("Reloading");
             reloadRPC();
         }
 
+        //Checks what the enemy can see at all times
         EnvironmentView();
 
         if(isPlayerInRange)
@@ -178,7 +179,6 @@ public class NetworkEnemy : NetworkBehaviour
 
     void EnvironmentView()
     {
-
         //Defines the range for whether a player can be seen or not 
         Collider2D[] playerInRange = Physics2D.OverlapCircleAll(transform.position, viewRadius, whatIsPlayer);
 
@@ -217,7 +217,7 @@ public class NetworkEnemy : NetworkBehaviour
 
         target = patrolPoints[patrolPointIndex].transform.position;
 
-
+        //Makes the enemy wait for a few second then gets them to start moving to their next patrol point
         if (Vector3.Distance(transform.position, patrolPoints[patrolPointIndex].transform.position) <= 1)
         {
              if (m_WaitTime.Value <= 0)
@@ -249,12 +249,13 @@ public class NetworkEnemy : NetworkBehaviour
 
         target = nearestPlayer.transform.position;
 
+        //Gets the enemy to wait and if they don't see a player again in that time they go back to patrolling
         if (m_WaitTime.Value <= 0 && Vector3.Distance(transform.position, nearestPlayer.transform.position) >= 200f)
         {
            m_WaitTime.Value = startWaitTime;
         }
 
-
+        //Shoots at the player if they are close enough
         if (Vector3.Distance(transform.position, nearestPlayer.transform.position) <= 80f)
         {
             int shotID = nextShotId++;
@@ -265,13 +266,14 @@ public class NetworkEnemy : NetworkBehaviour
 
     public bool TakeDamage(int damage)
     {
-        if (!IsServer || Health.Value <= 0)
+        if (!IsServer)
         {
             return false;
         }
 
         Health.Value = Mathf.Max(0, Health.Value - damage);
 
+        //Gets enemy ready to respawn once they die
         if (Health.Value == 0)
         {
             NetworkGameManager gameManager = FindFirstObjectByType<NetworkGameManager>();

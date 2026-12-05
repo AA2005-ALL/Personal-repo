@@ -63,6 +63,8 @@ public class NetworkGameManager : NetworkBehaviour
 
     private List<NetworkEnemy> livingEnemies = new List<NetworkEnemy>();
 
+    private List<TankEnemy> livingTankEnemies = new List<TankEnemy>();
+
     private string sessionId;
 
     private const string sessionKey = "PlayerSessionID";
@@ -74,12 +76,14 @@ public class NetworkGameManager : NetworkBehaviour
 
     private void Awake()
     {
+        //Checks if the player has stored the sessionId yet 
         if (!PlayerPrefs.HasKey(sessionKey))
         {
             PlayerPrefs.SetString(sessionKey, Guid.NewGuid().ToString());
             PlayerPrefs.Save();
         }
 
+        //If the player knows the sessionID then the server retrieves it 
         sessionId = PlayerPrefs.GetString(sessionKey);
     }
 
@@ -90,11 +94,6 @@ public class NetworkGameManager : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        foreach (var device in Microphone.devices)
-        {
-            Debug.Log("Name: " + device);
-        }
-
         ammoCooldown = 3f;
         roundTimerMinutes.OnValueChanged += OnMinutesChanged;
         roundTimerSeconds.OnValueChanged += OnSecondsChanged;
@@ -191,6 +190,7 @@ public class NetworkGameManager : NetworkBehaviour
             return;
         }
 
+        //Sets the new players initial data 
         PlayerData newPlayer = new PlayerData();
         newPlayer.PlayerName = $"Player {clientId}";
         newPlayer.Score = 0;
@@ -208,6 +208,7 @@ public class NetworkGameManager : NetworkBehaviour
 
                     if (networkData != null)
                     {
+                        //Sets players to playing when they have readied up
                         networkData.SetPlaying();
                     }
 
@@ -220,7 +221,8 @@ public class NetworkGameManager : NetworkBehaviour
         }
 
         PlayerData player = connectedPlayers[clientId];
-        //Debug.Log($"Player {player.PlayerName} registered. " + $"Total players: {connectedPlayers.Count}");
+
+        //Shows the server that a player has connected and displays the player count 
         connectedMessageString.Value = $"{player.PlayerName} has connected. " + $"Total players: {connectedPlayers.Count}";
         CheckAllPlayersReady();
     }
@@ -299,7 +301,6 @@ public class NetworkGameManager : NetworkBehaviour
         if (connectedPlayers.TryGetValue(clientId, out PlayerData player))
         {
             disconnectedPlayers[clientId] = player;
-
             if (!string.IsNullOrEmpty(player.SessionId))
             {
                 savedSessions[player.SessionId] = player;
@@ -307,6 +308,8 @@ public class NetworkGameManager : NetworkBehaviour
             }
 
             connectedPlayers.Remove(clientId);
+
+            //Shows the server that a player has disconnected and displays the player count 
             Debug.Log($"Saved disconnected player: {player.PlayerName}, " + $"Score: {player.Score}. Connected: " + $"{connectedPlayers.Count}, Disconnected: " + $"{disconnectedPlayers.Count}");
             disconnectedMessageString.Value = $"{player.PlayerName} has disconnected. " + $"Total players: {connectedPlayers.Count}";
         }
@@ -319,16 +322,16 @@ public class NetworkGameManager : NetworkBehaviour
             return;
         }
 
+        //If this players is newly connected their data is added 
         if (!connectedPlayers.TryGetValue(clientId, out PlayerData player))
         {
             player = new PlayerData();
             connectedPlayers.Add(clientId, player);
         }
 
+        //Sets the players name and score to the new name and score that was passed through
         player.PlayerName = playerName;
         player.Score = score;
-
-        //Debug.Log($"Updated player {clientId}: " + $"{player.PlayerName}, Score: {player.Score}");
     }
 
 
@@ -392,6 +395,7 @@ public class NetworkGameManager : NetworkBehaviour
                 //Loss conditions
                 Debug.Log("Players have lost");
 
+                //Ends the match displaying a round loss message
                 matchStarted = false;
                 roundLost.Value = true;
 
@@ -401,11 +405,19 @@ public class NetworkGameManager : NetworkBehaviour
 
                 PlayerNetworkData[] players = FindObjectsByType<PlayerNetworkData>(FindObjectsSortMode.None);
 
-                for (int i = 0; i < livingEnemies.Count; i++)
+                //Despawns all enemies so that players don't get killed while waiting to ready up for a new game
+                for(int i = 0; i < livingEnemies.Count; i++)
                 {
                     livingEnemies[i].GetComponent<NetworkObject>().Despawn();
                 }
 
+                //Despawns all tank enemies so that players don't get killed while waiting to ready up for a new game
+                for (int i = 0; i < livingTankEnemies.Count; i++)
+                {
+                    livingTankEnemies[i].GetComponent<NetworkObject>().Despawn();
+                }
+
+                //Sets all players back to not ready so they can restart once everyone is ready
                 for (int i = 0; i < players.Length; i++)
                 {
                     players[i].IsReady.Value = false;
@@ -419,7 +431,7 @@ public class NetworkGameManager : NetworkBehaviour
                 enemiesCleared.Value = true;
             }
 
-            //Adds an extra minute every 5 rounds
+            //Adds an extra minute every 5 rounds and spawns tank enemies 
             if (roundCount.Value % 5 == 0 && enemiesCleared.Value == true)
             {
                 Debug.Log("Extra minute gained");
@@ -432,6 +444,7 @@ public class NetworkGameManager : NetworkBehaviour
                 canSpawnTankEnemies.Value = false;
             }
 
+            //Increases the round count and resets the round timer whilst also increasing the amount of enemies it takes to clear a level
             if (enemiesCleared.Value == true)
             {
                 roundCount.Value++;
@@ -443,6 +456,7 @@ public class NetworkGameManager : NetworkBehaviour
             }
         }
 
+        //Spans ammo every time the cooldown hits 0 when a match has started
         if (ammoCooldown < 0 && matchStarted)
         {
             ammoCooldown = 3;
@@ -534,23 +548,23 @@ public class NetworkGameManager : NetworkBehaviour
         if (enemy != null)
         {
             enemy.GetComponent<NetworkObject>().Spawn();
-            livingEnemies.Add(enemy.GetComponent<NetworkEnemy>());
+            livingTankEnemies.Add(enemy.GetComponent<TankEnemy>());
         }
 
         else
         {
-            Debug.LogError("No enemies?");
+            Debug.LogError("No tank enemies?");
         }
     }
 
     public void RegisterPlayerSession(ulong clientId, string sessionId)
     {
-        if (!NetworkManager.Singleton.IsServer)
+        if(!NetworkManager.Singleton.IsServer)
         {
             return;
         }
 
-        if (!connectedPlayers.TryGetValue(clientId, out PlayerData player))
+        if(!connectedPlayers.TryGetValue(clientId, out PlayerData player))
         {
             player = new PlayerData();
             connectedPlayers.Add(clientId, player);
@@ -558,7 +572,8 @@ public class NetworkGameManager : NetworkBehaviour
 
         player.SessionId = sessionId;
 
-        if (savedSessions.TryGetValue(sessionId, out PlayerData savedPlayer))
+        //If the player session is saved their data is retrieved 
+        if(savedSessions.TryGetValue(sessionId, out PlayerData savedPlayer))
         {
             player.PlayerName = savedPlayer.PlayerName;
             player.Score = savedPlayer.Score;
@@ -627,6 +642,7 @@ public class NetworkGameManager : NetworkBehaviour
             return;
         }
 
+        //Intentionally empty and populated later only with players that have ready as their status 
         List<PlayerNetworkData> readyPlayers = new List<PlayerNetworkData>();
 
         PlayerNetworkData[] players = FindObjectsByType<PlayerNetworkData>(FindObjectsSortMode.None);
@@ -664,9 +680,9 @@ public class NetworkGameManager : NetworkBehaviour
             matchStarted = false;
         }
 
+        //Sets all beginning game values and begins spawning enemies
         if (matchStarted)
         {
-            Debug.Log("All players ready! Round starting...");
             playersLostMessage.gameObject.SetActive(false);
             maxEnemiesLeftToClear.Value = 3;
             maxRoundTimerMinutes.Value = 1;
@@ -687,6 +703,7 @@ public class NetworkGameManager : NetworkBehaviour
 
         for(int i = 0; i < scoreTexts.Count(); i++)
         {
+                //Changes the order of the leaderboard if a score is higher than the current highest
                 if (i < activePlayersInOrder.Count())
                 {
                   nameTexts[i].text = activePlayersInOrder[i].PlayerName.Value.ToString();

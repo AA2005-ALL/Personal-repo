@@ -33,7 +33,12 @@ public class movingBarricade : NetworkBehaviour
 
     private void FixedUpdate()
     {
-        if(IsServer)
+        if(!IsServer)
+        {
+            return;
+        }
+
+        else
         {
             Movement();
         }

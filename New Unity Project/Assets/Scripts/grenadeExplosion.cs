@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -76,7 +77,7 @@ public class grenadeExplosion : NetworkBehaviour
 
         PlayerNetworkData[] players = FindObjectsByType<PlayerNetworkData>(FindObjectsSortMode.None);
         NetworkEnemy[] enemies = FindObjectsByType<NetworkEnemy>(FindObjectsSortMode.None);
-        //TankEnemy[] tankEnemies = FindObjectsByType<TankEnemy>(FindObjectsSortMode.None);
+        TankEnemy[] tankEnemies = FindObjectsByType<TankEnemy>(FindObjectsSortMode.None);
 
         //Player explosion damage
         for (int i = 0; i < players.Length; i++)
@@ -113,25 +114,56 @@ public class grenadeExplosion : NetworkBehaviour
         {
             if (Vector3.Distance(transform.position, enemies[i].transform.position) <= outerExplosionRadius && Vector3.Distance(transform.position, enemies[i].transform.position) > centralExplosionRadius)
             {
-                Debug.Log("Dealing small explosion damage");
+                Debug.Log("Dealing small explosion damage to enemy");
                 enemies[i].TakeDamage(smallExplosionDamage);
             }
 
             if (Vector3.Distance(transform.position, enemies[i].transform.position) <= centralExplosionRadius && Vector3.Distance(transform.position, enemies[i].transform.position) > innerExplosionRadius)
             {
-                Debug.Log("Dealing medium explosion damage");
+                Debug.Log("Dealing medium explosion damage to enemy");
                 enemies[i].TakeDamage(mediumExplosionDamage);
             }
 
             if (Vector3.Distance(transform.position, enemies[i].transform.position) >= minimumDamageRadius && Vector3.Distance(transform.position, enemies[i].transform.position) <= innerExplosionRadius)
             {
-                Debug.Log("Dealing maximum explosion damage");
+                Debug.Log("Dealing maximum explosion damage to enemy");
                 enemies[i].TakeDamage(maxExplosionDamage);
             }
 
             if (Vector3.Distance(transform.position, enemies[i].transform.position) > outerExplosionRadius)
             {
-                Debug.Log("Dealing no explosion damage");
+                Debug.Log("Dealing no explosion damage to enemy");
+            }
+        }
+
+        //Checks if any tank enemies exist before compiling this loop
+        if (tankEnemies.Count() != 0)
+        {
+            //Tank enemy explosion damage
+            for (int i = 0; i < tankEnemies.Length; i++)
+            {
+                if (Vector3.Distance(transform.position, tankEnemies[i].transform.position) <= outerExplosionRadius && Vector3.Distance(transform.position, tankEnemies[i].transform.position) > centralExplosionRadius)
+                {
+                    Debug.Log("Dealing small explosion damage to tank enemy");
+                    tankEnemies[i].TakeDamage(smallExplosionDamage);
+                }
+
+                if (Vector3.Distance(transform.position, tankEnemies[i].transform.position) <= centralExplosionRadius && Vector3.Distance(transform.position, tankEnemies[i].transform.position) > innerExplosionRadius)
+                {
+                    Debug.Log("Dealing medium explosion damage to tank enemy");
+                    tankEnemies[i].TakeDamage(mediumExplosionDamage);
+                }
+
+                if (Vector3.Distance(transform.position, tankEnemies[i].transform.position) >= minimumDamageRadius && Vector3.Distance(transform.position, tankEnemies[i].transform.position) <= innerExplosionRadius)
+                {
+                    Debug.Log("Dealing maximum explosion damage to tank enemy");
+                    tankEnemies[i].TakeDamage(maxExplosionDamage);
+                }
+
+                if (Vector3.Distance(transform.position, tankEnemies[i].transform.position) > outerExplosionRadius)
+                {
+                    Debug.Log("Dealing no explosion damage to tank enemy");
+                }
             }
         }
 

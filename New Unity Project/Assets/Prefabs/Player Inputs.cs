@@ -191,6 +191,16 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""useUlt"",
+                    ""type"": ""Button"",
+                    ""id"": ""7624b131-061a-48bf-9871-23972834bb27"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -372,6 +382,17 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""df0d0783-0390-469f-bb46-7157bd0d9ec9"",
+                    ""path"": ""<Gamepad>/rightStick"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Aim"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""8184c891-268b-4222-a3b8-f8374d0547f8"",
                     ""path"": ""<Mouse>/leftButton"",
                     ""interactions"": """",
@@ -457,6 +478,17 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
                     ""action"": ""previousPlayer"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""6b477547-d59a-4468-b7a5-4af11900f268"",
+                    ""path"": ""<Keyboard>/u"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""useUlt"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -475,6 +507,7 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
         m_Player_ShowHideChat = m_Player.FindAction("ShowHideChat", throwIfNotFound: true);
         m_Player_nextPlayer = m_Player.FindAction("nextPlayer", throwIfNotFound: true);
         m_Player_previousPlayer = m_Player.FindAction("previousPlayer", throwIfNotFound: true);
+        m_Player_useUlt = m_Player.FindAction("useUlt", throwIfNotFound: true);
     }
 
     ~@PlayerInputs()
@@ -565,6 +598,7 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_ShowHideChat;
     private readonly InputAction m_Player_nextPlayer;
     private readonly InputAction m_Player_previousPlayer;
+    private readonly InputAction m_Player_useUlt;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -616,6 +650,10 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/previousPlayer".
         /// </summary>
         public InputAction @previousPlayer => m_Wrapper.m_Player_previousPlayer;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/useUlt".
+        /// </summary>
+        public InputAction @useUlt => m_Wrapper.m_Player_useUlt;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -672,6 +710,9 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
             @previousPlayer.started += instance.OnPreviousPlayer;
             @previousPlayer.performed += instance.OnPreviousPlayer;
             @previousPlayer.canceled += instance.OnPreviousPlayer;
+            @useUlt.started += instance.OnUseUlt;
+            @useUlt.performed += instance.OnUseUlt;
+            @useUlt.canceled += instance.OnUseUlt;
         }
 
         /// <summary>
@@ -713,6 +754,9 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
             @previousPlayer.started -= instance.OnPreviousPlayer;
             @previousPlayer.performed -= instance.OnPreviousPlayer;
             @previousPlayer.canceled -= instance.OnPreviousPlayer;
+            @useUlt.started -= instance.OnUseUlt;
+            @useUlt.performed -= instance.OnUseUlt;
+            @useUlt.canceled -= instance.OnUseUlt;
         }
 
         /// <summary>
@@ -823,5 +867,12 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnPreviousPlayer(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "useUlt" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnUseUlt(InputAction.CallbackContext context);
     }
 }

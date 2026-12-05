@@ -14,6 +14,7 @@ TagManager:
   - Gameplay
   - Spectator
   - Patrol points
+  - GameManager
   layers:
   - Default
   - TransparentFX

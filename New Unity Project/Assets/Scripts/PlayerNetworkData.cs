@@ -4,6 +4,7 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using System;
 
 public class PlayerNetworkData : NetworkBehaviour
 {
@@ -35,15 +36,28 @@ public class PlayerNetworkData : NetworkBehaviour
 
     public NetworkVariable<bool> justRespawned = new NetworkVariable<bool>(false);
 
+    private NetworkVariable<bool> usingUltAbility = new NetworkVariable<bool>(false);
+
     [SerializeField] float respawnDelay = 3f;
 
     [SerializeField] float spawnInvincibilityDelay = 3f;
+
+    private float ultInvincibiltyDelay = 5f;
 
     public NetworkVariable<float> RespawnTime = new NetworkVariable<float>(0f);
 
     public NetworkVariable<float> InvincibilityTimer = new NetworkVariable<float>(0f);
 
-    private int playerCount;
+    private NetworkVariable<float> ultCooldown = new NetworkVariable<float>(60f);
+
+    private NetworkGameManager gameManager;
+
+    private PlayerInputs controls;
+
+    private void Awake()
+    {
+        controls = new PlayerInputs();
+    }
 
     public override void OnNetworkSpawn()
     {
@@ -54,6 +68,13 @@ public class PlayerNetworkData : NetworkBehaviour
         invincibilityBubble = transform.GetChild(0).GetChild(3).gameObject;
 
         healthBar = GetComponentInChildren<Slider>();
+
+        gameManager = GameObject.FindWithTag("GameManager").GetComponent<NetworkGameManager>();
+
+        if (IsOwner)
+        {
+            controls.Player.Enable();
+        }
 
         GameObject spectatorview = GameObject.FindWithTag("Spectator");
 
@@ -67,6 +88,7 @@ public class PlayerNetworkData : NetworkBehaviour
         else
         {
             spectatorView = spectatorview.GetComponent<Canvas>();
+            spectatorView.GetComponent<Canvas>().enabled = false;
         }
 
         if(gameplayview == null)
@@ -77,9 +99,20 @@ public class PlayerNetworkData : NetworkBehaviour
         else
         {
             gameplayView  = gameplayview.GetComponent<Canvas>();
+            gameplayView.GetComponent<Canvas>().enabled = false;
         }
 
-        //Sets all networked variables with a starting value
+        if(gameManager == null)
+        {
+            Debug.LogError("No GameManager");
+        }
+
+        if(controls == null)
+        {
+            Debug.LogError("Controls are null");
+        }
+
+        //Subscribes to all networked variables with a starting value
         PlayerName.OnValueChanged += OnNameChanged;
         Health.OnValueChanged += OnIntValueChanged;
         IsAlive.OnValueChanged += OnAliveChanged;
@@ -87,6 +120,7 @@ public class PlayerNetworkData : NetworkBehaviour
         IsPlaying.OnValueChanged += OnPlayingChanged;
         Score.OnValueChanged += OnIntValueChanged;
         FacingAngle.OnValueChanged += OnFacingAngleChanged;
+        ultCooldown.OnValueChanged += OnUltTimerChanged;
 
         UpdatePlayerDisplay();
 
@@ -99,7 +133,6 @@ public class PlayerNetworkData : NetworkBehaviour
         }
 
         //Starts the session and sets the player name 
-        NetworkGameManager gameManager = FindFirstObjectByType<NetworkGameManager>();
 
         string requestedName = gameManager.GetPlayerName();
 
@@ -115,6 +148,11 @@ public class PlayerNetworkData : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
+        if (IsOwner)
+        {
+            controls.Player.Disable();
+        }
+
         //Unsubscribes from the Network variables on the despawned player
         PlayerName.OnValueChanged -= OnNameChanged;
         Health.OnValueChanged -= OnIntValueChanged;
@@ -123,6 +161,7 @@ public class PlayerNetworkData : NetworkBehaviour
         IsPlaying.OnValueChanged -= OnPlayingChanged;
         Score.OnValueChanged -= OnIntValueChanged;
         FacingAngle.OnValueChanged -= OnFacingAngleChanged;
+        ultCooldown.OnValueChanged -= OnUltTimerChanged;
     }
 
     [Rpc(SendTo.ClientsAndHost)]
@@ -141,8 +180,6 @@ public class PlayerNetworkData : NetworkBehaviour
     {
         UpdatePlayerDisplay();
 
-        NetworkGameManager gameManager = FindFirstObjectByType<NetworkGameManager>();
-
         if (gameManager == null)
         {
             Debug.LogError("Can't find game manager");
@@ -160,13 +197,16 @@ public class PlayerNetworkData : NetworkBehaviour
         UpdatePlayerDisplay();
     }
 
+    private void OnUltTimerChanged(float previous, float current)
+    {
+         UpdatePlayerDisplay();
+    }
+
     private void OnIntValueChanged(int previousValue, int newValue)
     {
         UpdatePlayerDisplay();
 
-        NetworkGameManager gameManager = FindFirstObjectByType<NetworkGameManager>();
-
-        if(gameManager == null)
+        if (gameManager == null)
         {
             Debug.LogError("Can't find game manager");
             return;
@@ -222,7 +262,16 @@ public class PlayerNetworkData : NetworkBehaviour
 
         string readyStatus = IsPlaying.Value ? "PLAYING" : (IsReady.Value ? "READY" : "NOT READY");
 
-        playerInfoText.text = $"{PlayerName.Value}\n" + $"Score: {Score.Value}\n" + readyStatus + status;
+        if(ultCooldown.Value > 0)
+        {
+            playerInfoText.text = $"{PlayerName.Value}\n" + $"Score: {Score.Value}\n" + $"Ult ready in: {Math.Round(ultCooldown.Value)}\n" + readyStatus + status;
+        }
+
+        //Ensures players don't see a negative ult cooldown 
+        else
+        {
+            playerInfoText.text = $"{PlayerName.Value}\n" + $"Score: {Score.Value}\n" + "Ult ready in: 0\n" + readyStatus + status;
+        }
 
         healthBar.value = Health.Value;
     }
@@ -234,13 +283,12 @@ public class PlayerNetworkData : NetworkBehaviour
             return;
         }
 
-        NetworkGameManager gameManager = FindFirstObjectByType<NetworkGameManager>();
-
         if (gameManager == null)
         {
             return;
         }
 
+        //Keeps the server up to date with each players name and score
         gameManager.UpdatePlayerRecord(OwnerClientId,PlayerName.Value.ToString(), Score.Value);
     }
 
@@ -287,7 +335,8 @@ public class PlayerNetworkData : NetworkBehaviour
             return false;
         }
 
-        if (!IsAlive.Value || justRespawned.Value == true)
+        //Doesn't alow damage to be taken if player has been given invincibilty 
+        if (!IsAlive.Value || justRespawned.Value == true || usingUltAbility.Value == true)
         {
             return false;
         }
@@ -314,6 +363,7 @@ public class PlayerNetworkData : NetworkBehaviour
         UpdateServerPlayerRecord();
     }
 
+    //Used to recall a disconnected players score
     public void RestoreScore(int score)
     {
         if (!IsServer)
@@ -336,12 +386,14 @@ public class PlayerNetworkData : NetworkBehaviour
             return;
         }
 
+        //Puts player back into gameplay view
         if(IsAlive.Value == true)
         {
             gameplayView.GetComponent<Canvas>().enabled = true;
             spectatorView.GetComponent<Canvas>().enabled = false;
         }
 
+        //Puts player in spectator view
         else
         {
             gameplayView.GetComponent<Canvas>().enabled = false;
@@ -375,6 +427,7 @@ public class PlayerNetworkData : NetworkBehaviour
 
         Health.Value = 100;
 
+        //Gives players temporary respawn invincibilty 
         IsAlive.Value = true;
 
         justRespawned.Value = true;
@@ -384,11 +437,21 @@ public class PlayerNetworkData : NetworkBehaviour
 
     private void UpdateInvincibilityTimer()
     {
+        //This variable changes based on if the player has just respawned or if they're using their shield 
         float timeTillNotInvincible = InvincibilityTimer.Value - Time.time;
 
+        //Lets everyone know how long this player is invincible for
+        if (IsAlive.Value == true)
+        {
+            playerInfoText.text = "Invincible for: " + Math.Round(timeTillNotInvincible).ToString();
+        }
+
+        //Resets invincibility values
         if (timeTillNotInvincible <= 0)
         {
             justRespawned.Value = false;
+            usingUltAbility.Value = false;
+            ultCooldown.Value = 60;
             HideInvincibiltyRPC();
             InvincibilityTimer.Value = 0;
         }
@@ -407,7 +470,6 @@ public class PlayerNetworkData : NetworkBehaviour
 
     private void UpdateRespawnDisplay()
     {
-        //Debug.Log("Showing respawn counter");
         if (playerInfoText == null)
         {
             return;
@@ -427,8 +489,6 @@ public class PlayerNetworkData : NetworkBehaviour
     [Rpc(SendTo.Server)]
     private void RegisterSessionRpc(FixedString64Bytes sessionId)
     {
-        NetworkGameManager gameManager = FindFirstObjectByType<NetworkGameManager>();
-
         if (gameManager == null)
         {
             Debug.LogError("Missing game manager");
@@ -441,8 +501,6 @@ public class PlayerNetworkData : NetworkBehaviour
     [Rpc(SendTo.Server)]
     private void ToggleReadyRpc()
     {
-        NetworkGameManager gameManager = FindFirstObjectByType<NetworkGameManager>();
-
         if (gameManager == null || gameManager.MatchStarted)
         {
             return;
@@ -463,14 +521,30 @@ public class PlayerNetworkData : NetworkBehaviour
             UpdateRespawnDisplay();
         }
 
+        //Readies the player up
         if (IsOwner && Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             ToggleReadyRpc();
         }
 
+        //Ensures players can't just wait the cooldown time then start the game with their ability straight away
+        if (gameManager.MatchStarted)
+        {
+            ultCooldown.Value -= Time.deltaTime;
+        }
+
         if (!IsServer)
         {
             return;
+        }
+
+        //Activates players shield ability 
+        if (ultCooldown.Value <= 0 && controls.Player.useUlt.WasPressedThisFrame())
+        {
+            usingUltAbility.Value = true;
+            ShowInvincibiltyRPC();
+            InvincibilityTimer.Value = Time.time + ultInvincibiltyDelay;
+            UpdateInvincibilityTimer();
         }
 
         if (!IsAlive.Value && NetworkManager.ServerTime.Time >= RespawnTime.Value)
@@ -479,7 +553,8 @@ public class PlayerNetworkData : NetworkBehaviour
             ShowInvincibiltyRPC();
         }
 
-        if (justRespawned.Value == true)
+        //Makes player invincible if they have just respawned or if they're using their shield
+        if (justRespawned.Value == true || usingUltAbility.Value == true)
         {
             UpdateInvincibilityTimer();
         }

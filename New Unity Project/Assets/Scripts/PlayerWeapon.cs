@@ -161,7 +161,7 @@ public class PlayerWeapon : NetworkBehaviour
         NetworkObject muzzleFlash = Instantiate(muzzleFlashPrefab, spawnPosition, spawnRotation);
 
         NetwrokProjectile projectileData = projectile.GetComponent<NetwrokProjectile>();
-        projectileData.Initialise(NetworkObjectId, ShotID);
+        projectileData.InitialiseForPlayer(OwnerClientId, NetworkObjectId, ShotID);
 
         projectile.Spawn();
         muzzleFlash.Spawn();
