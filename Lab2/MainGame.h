@@ -156,29 +156,30 @@ private:
 
 	Display _gameDisplay;
 	GameState _gameState;
+
 	Mesh ball1;          
 	Mesh ball2; 
 	Mesh ball3;
 	Mesh waterBomb;
 	Mesh waterBomb2; 
 	Mesh waterBomb3;
+	Mesh terrainMesh; // the flat grid
+
 	std::vector<Transform> objTransforms;
 	std::vector<AABB> aabbColliders;
 	AABB terrainCollider;
 	Transform waterTransform;
 	Camera myCamera;
 	Skybox skybox;
+
 	Shader eMapping;
 	Shader geoShader;
+	Shader terrainCompShader; // terrain.comp
+	Shader terrainDrawShader; // terrain.vert and object.frag
 
-	bool benchmark;        // --bench: cycle modes 1 and 2, one timing line each, then exit
-	int printsThisMode;
 	int objectCount;
+	int framesTimed;
 
-	// vec4 not vec3: std430 pads a vec3 array to 16 bytes a row
-	std::vector<glm::vec4> positions;
-	std::vector<glm::vec4> velocities;
-	std::vector<glm::mat4> transforms;    // mode 1 only
 
 	// the move.comp uniform locations, looked up once
 	GLint moveTimeLoc, moveDtLoc, moveCountLoc, moveHalfSideLoc, moveBoxHeightLoc;
@@ -187,22 +188,20 @@ private:
 	GLuint modelSSBO;      // binding 2, mat4 per object
 	GLuint positionSSBO;   // binding 3, vec4 per object
 	GLuint velocitySSBO;   // binding 4, vec4 per object
-	unsigned int frameIndex;
-
 	// timing: CPU update, CPU submit, GPU compute, GPU draw, frame
 	GLuint computeTimer[2];
 	GLuint drawTimer[2];
-	Uint64 frameStart;
-	double updateMsTotal, submitMsTotal, computeMsTotal, drawMsTotal, frameMsTotal;
-	int framesTimed;
-
-	Shader terrainCompShader; // terrain.comp
-	Shader terrainDrawShader; // terrain.vert and object.frag
-	Mesh terrainMesh; // the flat grid
-	DiscreteLODModel ballLodModel; //Ball LOD layers
-	DiscreteLODModel mineLodModel; //Mine LOD layers
 	GLuint heightTexture; // R32F: written by terrain.comp, sampled by terrain.vert
 	GLint terrainTimeLoc;
+
+	unsigned int frameIndex;
+
+	Uint64 frameStart;
+
+	double updateMsTotal, submitMsTotal, computeMsTotal, drawMsTotal, frameMsTotal;
+
+	DiscreteLODModel ballLodModel; //Ball LOD layers
+	DiscreteLODModel mineLodModel; //Mine LOD layers
 	Texture explodingTexture;
 	Texture eMappingTexture;
 	Texture waterFoamTexture;

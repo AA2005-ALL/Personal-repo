@@ -14,11 +14,6 @@ static const GLuint VELOCITY_BINDING = 4;      // "binding = 4" in move.comp
 
 static const int LOCAL_SIZE = 64;              // invocations per workgroup, local_size_x in move.comp
 
-// small LCG so every run starts the same
-static const unsigned int RANDOM_SEED = 12345u;
-static const unsigned int LCG_MULTIPLIER = 1664525u;
-static const unsigned int LCG_INCREMENT = 1013904223u;
-
 // camera backs off with the grid. 200 units gives the Week 8 position (0, 70, -150)
 static const float MIN_CAMERA_EXTENT = 200.0f;
 static const float CAMERA_HEIGHT_PER_EXTENT = 0.35f;
@@ -33,13 +28,8 @@ static const float TERRAIN_SIZE = 400.0f; // world units per side. Same number i
 static const GLuint HEIGHT_IMAGE_UNIT = 0; // "binding = 0" in terrain.comp
 static const GLuint HEIGHT_TEXTURE_UNIT = 1; // "binding = 1" in terrain.vert
 
-// 0 up to just under 1. Top 24 bits, the low bits of an LCG are poor.
-static float nextRandom01(unsigned int& state)
-{
-	state = state * LCG_MULTIPLIER + LCG_INCREMENT;
-	return (float)(state >> 8) / 16777216.0f;
-}
 
+//Defines what the cameras frustum is so it can later be used to only render things within it 
 Frustum createFrustumFromCamera(Camera& cam, float aspect, float fovY, float zNear, float zFar)
 {
 	Frustum frustum;
@@ -61,8 +51,6 @@ Frustum createFrustumFromCamera(Camera& cam, float aspect, float fovY, float zNe
 MainGame::MainGame()
 {
 	_gameState = GameState::PLAY;
-	benchmark = false;
-	printsThisMode = 0;
 	objectCount = START_OBJECT_COUNT;
 	moveTimeLoc = moveDtLoc = moveCountLoc = moveHalfSideLoc = moveBoxHeightLoc = -1;
 	cameraUBO = 0;
@@ -112,6 +100,7 @@ void MainGame::initSystems()
 	waterBomb2.loadModel("..\\res\\mine2.obj");
 	waterBomb3.loadModel("..\\res\\mine3.obj");
 
+	//Loads every texture and shader used
 	explodingTexture.load("..\\res\\Paper.jpg");
 	waterTexture.load("..\\res\\water2.jpg");
 	waterFoamTexture.load("..\\res\\waterFoamTexture.png");
@@ -142,10 +131,12 @@ void MainGame::initSystems()
 	layoutGrid();
 	placeCamera();
 
+	//Defines each LOD layer for the ball model
 	ballLodModel.addLODLevel(ball1, 50.0f);
 	ballLodModel.addLODLevel(ball2, 100.0f);
 	ballLodModel.addLODLevel(ball3, 1000.0f);
 
+	//Defines each LOD layer for the mine model
 	mineLodModel.addLODLevel(waterBomb, 50.0f);
 	mineLodModel.addLODLevel(waterBomb2, 100.0f);
 	mineLodModel.addLODLevel(waterBomb3, 1000.0f);
@@ -191,6 +182,7 @@ void MainGame::initTerrain()
 		}
 	}
 
+	//Defines a collider for the terrain so it can then be culled
 	terrainCollider = AABB(glm::vec3(0.0f, -10.0f, 0.0f), TERRAIN_SIZE * 0.5f, 15.0f, TERRAIN_SIZE * 0.5f);
 
 	terrainMesh.init(vertices.data(), (unsigned int)vertices.size(), indices.data(), (unsigned int)indices.size());
@@ -282,6 +274,7 @@ void MainGame::dispatchTerrain()
 
 	float camPosZ = myCamera.getPos().z;
 
+	//Lowers the terrains octaves when the camera is really far back in order to boost performance and use a makeshift LOD system
 	if (camPosZ < -600.0f)
 	{
 		std::cout << "2 octaves" << std::endl;
@@ -311,6 +304,8 @@ void MainGame::drawBall(Transform& objTransform)
 	eMapping.setVec3("cameraPos", myCamera.getPos());
 	eMapping.setInt("sampleTexture", 0);
 	eMapping.setInt("skybox", 2);
+
+	//Ensures the correct version of the ball is drawn based on distance
 	ballLodModel.render(myCamera.getPos(), objTransform.GetPos());
 }
 
@@ -321,6 +316,8 @@ void MainGame::drawExplosion(Transform& objTransform)
 	geoShader.setMat4("transform", myCamera.getViewProjection());
 	geoShader.setFloat("time", counter);
 	geoShader.setInt("sampleTexture", 0);
+
+	//Ensures the correct version of the mine is drawn based on distance
 	mineLodModel.render(myCamera.getPos(), objTransform.GetPos());
 }
 
@@ -332,7 +329,6 @@ void MainGame::drawTerrain()
 	terrainDrawShader.setInt("waterFoamTexture", 3);
 	terrainDrawShader.setInt("skybox", 2);
 	terrainDrawShader.setVec3("viewPos", myCamera.getPos());
-	terrainDrawShader.setFloat("time", counter);
 
 	terrainMesh.draw();
 }
@@ -375,6 +371,8 @@ void MainGame::recordFrameTime()
 	frameStart = now;
 
 	framesTimed++;
+
+	//A debug message to check if there are any performance bottlenecks
 	if (framesTimed == FRAMES_PER_TIMING_PRINT)
 	{
 		static const char* names[] = { "", "cpu update", "compute move" };
@@ -412,6 +410,7 @@ void MainGame::processInput()
 			if (evnt.key.repeat)   // a held key must not fire again
 				break;
 
+			//Allows camera movement with wasd 
 			if (evnt.key.keysym.sym == SDLK_UP)
 			{
 				myCamera.MoveForward(5.0f);
@@ -432,10 +431,6 @@ void MainGame::processInput()
 				myCamera.MoveLeft(5.0f);
 			}
 
-			if (evnt.key.keysym.sym == SDLK_a)
-			{
-				myCamera.RotateY(10);
-			}
 			break;
 		}
 	}
@@ -499,7 +494,7 @@ void MainGame::drawGame()
 			}
 		}
 
-		//Culls anything outside the frustum
+		//Culls any object that isn't terrain that is outside the frustum
 		else
 		{
 			std::cout << "These objs are culled" << std::endl;
