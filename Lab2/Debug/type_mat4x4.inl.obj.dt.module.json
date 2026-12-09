@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Debug\\type_mat4x4.obj",
+            "outputs": [
+                "Debug\\type_mat4x4.inl.obj.dt.module.json",
+                "Debug\\type_mat4x4.inl.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

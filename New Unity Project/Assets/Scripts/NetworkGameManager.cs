@@ -717,8 +717,8 @@ public class NetworkGameManager : NetworkBehaviour
         {
             playersLostMessage.gameObject.SetActive(false);
             maxEnemiesLeftToClear.Value = 3;
-            maxRoundTimerMinutes.Value = 0;
-            roundTimerSeconds.Value = 10;
+            maxRoundTimerMinutes.Value = 1;
+            roundTimerSeconds.Value = 59;
             enemiesLeftToClearRound.Value = maxEnemiesLeftToClear.Value;
             roundTimerMinutes.Value = maxRoundTimerMinutes.Value;
             roundCount.Value++;

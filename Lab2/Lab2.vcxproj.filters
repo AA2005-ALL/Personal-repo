@@ -91,12 +91,6 @@
     <None Include="..\res\shader.vert">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="..\res\ADS.frag">
-      <Filter>Resource Files</Filter>
-    </None>
-    <None Include="..\res\ADS.vert">
-      <Filter>Resource Files</Filter>
-    </None>
     <None Include="..\res\shaderSkybox.vert">
       <Filter>Resource Files</Filter>
     </None>
@@ -118,24 +112,6 @@
     <None Include="eMapping.frag">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="..\res\FBOShader.frag">
-      <Filter>Resource Files</Filter>
-    </None>
-    <None Include="..\res\FBOShader.vert">
-      <Filter>Resource Files</Filter>
-    </None>
-    <None Include="postProcessing.frag">
-      <Filter>Resource Files</Filter>
-    </None>
-    <None Include="postProcessing.vert">
-      <Filter>Resource Files</Filter>
-    </None>
-    <None Include="..\res\lighting.frag">
-      <Filter>Resource Files</Filter>
-    </None>
-    <None Include="..\res\lighting.vert">
-      <Filter>Resource Files</Filter>
-    </None>
     <None Include="..\res\terrain.comp">
       <Filter>Resource Files</Filter>
     </None>
@@ -145,16 +121,5 @@
     <None Include="..\res\object.frag">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="..\res\object.vert">
-      <Filter>Resource Files</Filter>
-    </None>
-    <None Include="..\res\move.comp">
-      <Filter>Resource Files</Filter>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <Object Include="..\res\monkey3.obj">
-      <Filter>Resource Files</Filter>
-    </Object>
   </ItemGroup>
 </Project>

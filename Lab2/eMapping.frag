@@ -15,6 +15,6 @@ void main()
     vec3 R = reflect(I, normalize(Normal));
     vec3 skyboxReflection = texture(skybox, R).rgb; 
     vec3 textureColour = texture(sampleTexture, texCoords).rgb;
-    vec3 combinedTexture = mix(textureColour, skyboxReflection, 0.8);
+    vec3 combinedTexture = mix(textureColour, skyboxReflection, 0.5);
     FragColor = vec4(combinedTexture, 1.0);
 }

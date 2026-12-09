@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "E:\\GCU Undergrad\\Personal-repo\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\MainGame.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\MainGame.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\res\\object.frag||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:res\\object.frag||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\MainGame.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\MainGame.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\res\\terrain.vert||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:res\\terrain.vert||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\res\\terrain.comp||{8B382828-6202-11D1-8870-0000F87579D2}",
@@ -19,32 +19,59 @@
       "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\eMapping.frag||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\eMapping.vert||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\eMapping.vert||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\transform.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\transform.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\res\\shaderGeoText.vert||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:res\\shaderGeoText.vert||{8B382828-6202-11D1-8870-0000F87579D2}"
+      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\MainGame.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\MainGame.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\res\\shaderGeoText.frag||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:res\\shaderGeoText.frag||{8B382828-6202-11D1-8870-0000F87579D2}"
+      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\MainGame.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\MainGame.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\Display.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\Display.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\GCU Undergrad\\Personal-repo\\deps\\include\\glm\\detail\\type_mat4x4.inl||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:deps\\include\\glm\\detail\\type_mat4x4.inl||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\Mesh.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\Mesh.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\Shader.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\Shader.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\Camera.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\Camera.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\res\\shaderGeoText.geom||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:res\\shaderGeoText.geom||{8B382828-6202-11D1-8870-0000F87579D2}"
+      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\eMapping.vert||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\eMapping.vert||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\Display.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\Display.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\GCU Undergrad\\Personal-repo\\deps\\include\\glm\\detail\\type_vec4.inl||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:deps\\include\\glm\\detail\\type_vec4.inl||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\res\\shaderGeoText.frag||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:res\\shaderGeoText.frag||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\res\\shaderGeoText.vert||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:res\\shaderGeoText.vert||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\include\\vector||{3B902123-F8A7-4915-9F01-361F908088D0}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\Mesh.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
@@ -55,48 +82,16 @@
       "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\GameObject.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\res\\object.vert||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:res\\object.vert||{8B382828-6202-11D1-8870-0000F87579D2}"
+      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\GameObject.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\GameObject.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\res\\object.frag||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:res\\object.frag||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\res\\terrain.vert||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:res\\terrain.vert||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\Shader.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\Shader.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\res\\move.comp||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:res\\move.comp||{8B382828-6202-11D1-8870-0000F87579D2}"
+      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\res\\shaderGeoText.geom||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:res\\shaderGeoText.geom||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\GCU Undergrad\\Personal-repo\\deps\\include\\glm\\detail\\type_mat4x4.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:deps\\include\\glm\\detail\\type_mat4x4.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\GCU Undergrad\\Personal-repo\\deps\\include\\glm\\detail\\type_vec4.inl||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:deps\\include\\glm\\detail\\type_vec4.inl||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\res\\ADS.frag||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:res\\ADS.frag||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\res\\lighting.frag||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:res\\lighting.frag||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\postProcessing.vert||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\postProcessing.vert||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\postProcessing.frag||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\postProcessing.frag||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\Texture.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
@@ -107,27 +102,8 @@
       "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\Shader.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\GameObject.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\GameObject.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\Mesh.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\Mesh.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\include\\vector||{3B902123-F8A7-4915-9F01-361F908088D0}|"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\Display.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\Display.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:Lab2\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\res\\lighting.vert||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|solutionrelative:res\\lighting.vert||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab2\\Lab2.vcxproj|E:\\GCU Undergrad\\Personal-repo\\Lab2\\Texture.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
@@ -144,17 +120,17 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 18,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 6,
               "Title": "MainGame.cpp",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\MainGame.cpp",
               "RelativeDocumentMoniker": "Lab2\\MainGame.cpp",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\MainGame.cpp",
               "RelativeToolTip": "Lab2\\MainGame.cpp",
-              "ViewState": "AgIAAN8AAAAAAAAAAAAmwOsAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAGYAAAAAAAAAAAAAAHUAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-09-22T16:25:17.763Z",
               "IsPinned": true,
@@ -163,13 +139,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 5,
               "Title": "MainGame.h",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\MainGame.h",
               "RelativeDocumentMoniker": "Lab2\\MainGame.h",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\MainGame.h",
               "RelativeToolTip": "Lab2\\MainGame.h",
-              "ViewState": "AgIAAEMAAAAAAAAAAAAAAC0AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAJ0AAAAAAAAAAAAAAKcAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-09-29T08:38:43.696Z",
               "IsPinned": true,
@@ -178,13 +154,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 4,
               "Title": "transform.h",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\transform.h",
               "RelativeDocumentMoniker": "Lab2\\transform.h",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\transform.h",
               "RelativeToolTip": "Lab2\\transform.h",
-              "ViewState": "AgIAACAAAAAAAAAAAAAAACwAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAADMAAAAAAAAAAAAowEwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-12-01T15:14:42.752Z",
               "IsPinned": true,
@@ -193,13 +169,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 11,
               "Title": "Camera.h",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\Camera.h",
               "RelativeDocumentMoniker": "Lab2\\Camera.h",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\Camera.h",
               "RelativeToolTip": "Lab2\\Camera.h",
-              "ViewState": "AgIAAEgAAAAAAAAAAAAAAFoAAAAHAAAAAAAAAA==",
+              "ViewState": "AgIAAFsAAAAAAAAAAAAEwHIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-11-27T17:21:34.787Z",
               "IsPinned": true,
@@ -208,13 +184,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 12,
               "Title": "eMapping.vert",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\eMapping.vert",
               "RelativeDocumentMoniker": "Lab2\\eMapping.vert",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\eMapping.vert",
               "RelativeToolTip": "Lab2\\eMapping.vert",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAASAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-09-29T08:22:47.547Z",
               "IsPinned": true,
@@ -238,7 +214,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 14,
               "Title": "shaderGeoText.frag",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\res\\shaderGeoText.frag",
               "RelativeDocumentMoniker": "res\\shaderGeoText.frag",
@@ -253,13 +229,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 15,
               "Title": "shaderGeoText.vert",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\res\\shaderGeoText.vert",
               "RelativeDocumentMoniker": "res\\shaderGeoText.vert",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\res\\shaderGeoText.vert",
               "RelativeToolTip": "res\\shaderGeoText.vert",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-09-22T16:40:46.825Z",
               "IsPinned": true,
@@ -268,7 +244,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 21,
               "Title": "shaderGeoText.geom",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\res\\shaderGeoText.geom",
               "RelativeDocumentMoniker": "res\\shaderGeoText.geom",
@@ -278,12 +254,11 @@
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-09-22T16:40:53.138Z",
               "IsPinned": true,
-              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 25,
               "Title": "Display.h",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\Display.h",
               "RelativeDocumentMoniker": "Lab2\\Display.h",
@@ -297,40 +272,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
-              "Title": "lighting.vert",
-              "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\res\\lighting.vert",
-              "RelativeDocumentMoniker": "res\\lighting.vert",
-              "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\res\\lighting.vert",
-              "RelativeToolTip": "res\\lighting.vert",
-              "ViewState": "AgIAAAEAAAAAAAAAAADwvycAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-10-27T19:49:38.662Z",
-              "IsPinned": true
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "lighting.frag",
-              "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\res\\lighting.frag",
-              "RelativeDocumentMoniker": "res\\lighting.frag",
-              "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\res\\lighting.frag",
-              "RelativeToolTip": "res\\lighting.frag",
-              "ViewState": "AgIAAAAAAAAAAAAAAADwv1kAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-10-27T19:50:15.948Z",
-              "IsPinned": true,
-              "OwnerCaption": "%3"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 18,
               "Title": "Mesh.h",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\Mesh.h",
               "RelativeDocumentMoniker": "Lab2\\Mesh.h",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\Mesh.h",
               "RelativeToolTip": "Lab2\\Mesh.h",
-              "ViewState": "AgIAABsAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAG0AAAAAAAAAAAAUwIkAAAACAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-10-06T08:57:18.939Z",
               "IsPinned": true,
@@ -339,21 +287,22 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 9,
               "Title": "Mesh.cpp",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\Mesh.cpp",
               "RelativeDocumentMoniker": "Lab2\\Mesh.cpp",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\Mesh.cpp",
               "RelativeToolTip": "Lab2\\Mesh.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAAADwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-10-06T08:58:33.968Z",
               "IsPinned": true,
+              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 26,
               "Title": "Texture.h",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\Texture.h",
               "RelativeDocumentMoniker": "Lab2\\Texture.h",
@@ -366,13 +315,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 7,
               "Title": "Display.cpp",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\Display.cpp",
               "RelativeDocumentMoniker": "Lab2\\Display.cpp",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\Display.cpp",
               "RelativeToolTip": "Lab2\\Display.cpp",
-              "ViewState": "AgIAABQAAAAAAAAAAAAQwCAAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAACYAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-10-27T11:32:00.348Z",
               "IsPinned": true,
@@ -381,7 +330,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 24,
               "Title": "Shader.cpp",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\Shader.cpp",
               "RelativeDocumentMoniker": "Lab2\\Shader.cpp",
@@ -395,16 +344,17 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 10,
               "Title": "Shader.h",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\Shader.h",
               "RelativeDocumentMoniker": "Lab2\\Shader.h",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\Shader.h",
               "RelativeToolTip": "Lab2\\Shader.h",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAvwC4AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAvwCMAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-10-27T20:32:17.193Z",
               "IsPinned": true,
+              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
@@ -415,7 +365,7 @@
               "RelativeDocumentMoniker": "res\\terrain.comp",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\res\\terrain.comp",
               "RelativeToolTip": "res\\terrain.comp",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACcAAAAAAAAAAAAswDYAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-11-23T21:30:43.39Z",
               "IsPinned": true,
@@ -424,76 +374,37 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 1,
               "Title": "terrain.vert",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\res\\terrain.vert",
               "RelativeDocumentMoniker": "res\\terrain.vert",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\res\\terrain.vert",
               "RelativeToolTip": "res\\terrain.vert",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAACkAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAABMAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-11-23T21:31:48.511Z",
               "IsPinned": true,
+              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "object.vert",
-              "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\res\\object.vert",
-              "RelativeDocumentMoniker": "res\\object.vert",
-              "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\res\\object.vert",
-              "RelativeToolTip": "res\\object.vert",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-11-24T14:33:40.1Z",
-              "IsPinned": true,
-              "OwnerCaption": "%3"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 0,
               "Title": "object.frag",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\res\\object.frag",
               "RelativeDocumentMoniker": "res\\object.frag",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\res\\object.frag",
               "RelativeToolTip": "res\\object.frag",
-              "ViewState": "AgIAABUAAAAAAAAAAAAAACAAAAAYAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADkAAABMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-11-23T21:41:07.355Z",
               "IsPinned": true,
+              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "move.comp",
-              "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\res\\move.comp",
-              "RelativeDocumentMoniker": "res\\move.comp",
-              "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\res\\move.comp",
-              "RelativeToolTip": "res\\move.comp",
-              "ViewState": "AgIAABoAAAAAAAAAAAAAAEsAAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-11-29T19:53:26.007Z",
-              "IsPinned": true,
-              "OwnerCaption": "%3"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "ADS.frag",
-              "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\res\\ADS.frag",
-              "RelativeDocumentMoniker": "res\\ADS.frag",
-              "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\res\\ADS.frag",
-              "RelativeToolTip": "res\\ADS.frag",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAwAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-11-30T15:49:51.774Z",
-              "OwnerCaption": "%3"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 22,
               "Title": "type_mat4x4.hpp",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\deps\\include\\glm\\detail\\type_mat4x4.hpp",
               "RelativeDocumentMoniker": "deps\\include\\glm\\detail\\type_mat4x4.hpp",
@@ -506,31 +417,47 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 13,
               "Title": "type_vec4.inl",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\deps\\include\\glm\\detail\\type_vec4.inl",
               "RelativeDocumentMoniker": "deps\\include\\glm\\detail\\type_vec4.inl",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\deps\\include\\glm\\detail\\type_vec4.inl",
               "RelativeToolTip": "deps\\include\\glm\\detail\\type_vec4.inl",
-              "ViewState": "AgIAAIACAAAAAAAAAAAYwIgCAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACoAAAAAAAAAAAAvwDoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
               "WhenOpened": "2026-11-30T16:10:55.599Z",
+              "EditorCaption": "",
               "OwnerCaption": "type_vec4.inl"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 16,
               "Title": "vector",
               "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\include\\vector",
               "ToolTip": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\include\\vector",
-              "ViewState": "AgIAAH8HAAAAAAAAAAAswJEHAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAIsHAAAAAAAAAAAvwJsHAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-11-24T18:07:55.581Z",
+              "EditorCaption": "",
               "OwnerCaption": "vector"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 8,
+              "Title": "type_mat4x4.inl",
+              "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\deps\\include\\glm\\detail\\type_mat4x4.inl",
+              "RelativeDocumentMoniker": "deps\\include\\glm\\detail\\type_mat4x4.inl",
+              "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\deps\\include\\glm\\detail\\type_mat4x4.inl",
+              "RelativeToolTip": "deps\\include\\glm\\detail\\type_mat4x4.inl",
+              "ViewState": "AgIAAOsAAAAAAAAAAAAAwPcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-12-08T23:13:01.212Z",
+              "EditorCaption": "",
+              "OwnerCaption": "type_mat4x4.inl"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
               "Title": "Texture.cpp",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\Texture.cpp",
               "RelativeDocumentMoniker": "Lab2\\Texture.cpp",
@@ -543,33 +470,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "postProcessing.vert",
-              "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\postProcessing.vert",
-              "RelativeDocumentMoniker": "Lab2\\postProcessing.vert",
-              "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\postProcessing.vert",
-              "RelativeToolTip": "Lab2\\postProcessing.vert",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-10-13T09:08:20.267Z",
-              "OwnerCaption": "%3"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
-              "Title": "postProcessing.frag",
-              "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\postProcessing.frag",
-              "RelativeDocumentMoniker": "Lab2\\postProcessing.frag",
-              "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\postProcessing.frag",
-              "RelativeToolTip": "Lab2\\postProcessing.frag",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-10-13T09:08:05.415Z",
-              "OwnerCaption": "%3"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 20,
               "Title": "GameObject.h",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\GameObject.h",
               "RelativeDocumentMoniker": "Lab2\\GameObject.h",
@@ -578,23 +479,26 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-10-13T08:52:16.012Z",
+              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 17,
               "Title": "main.cpp",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\main.cpp",
               "RelativeDocumentMoniker": "Lab2\\main.cpp",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\main.cpp",
               "RelativeToolTip": "Lab2\\main.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-10-13T09:01:22.223Z"
+              "WhenOpened": "2026-10-13T09:01:22.223Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 27,
               "Title": "vector",
               "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\include\\vector",
               "ToolTip": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\include\\vector",
@@ -605,13 +509,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 19,
               "Title": "GameObject.cpp",
               "DocumentMoniker": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\GameObject.cpp",
               "RelativeDocumentMoniker": "Lab2\\GameObject.cpp",
               "ToolTip": "E:\\GCU Undergrad\\Personal-repo\\Lab2\\GameObject.cpp",
               "RelativeToolTip": "Lab2\\GameObject.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAmwBMAAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-10-13T08:58:58.057Z",
               "EditorCaption": "",

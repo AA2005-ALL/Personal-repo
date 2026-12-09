@@ -65,7 +65,7 @@ void Mesh::loadModel(const std::string& filename)
 
 Mesh::~Mesh()
 {
-	glDeleteVertexArrays(1, &vertexArrayObject); // delete arrays
+	glDeleteVertexArrays(1, &vao); // delete arrays
 	glDeleteBuffers(1, &vbo); 
 	glDeleteBuffers(1, &ebo);
 }
@@ -73,6 +73,10 @@ Mesh::~Mesh()
 Mesh::Mesh()
 {
 	drawCount = NULL;
+	vao = 0;
+	vbo = 0; 
+	ebo = 0;
+	vertexArrayObject = 0;
 }
 void Mesh::draw()
 {

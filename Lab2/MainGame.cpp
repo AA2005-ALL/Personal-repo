@@ -3,9 +3,7 @@
 #include <iostream>
 #include <cmath>
 
-static const int START_OBJECT_COUNT = 3;
-static const int MIN_OBJECT_COUNT = 100;
-static const int MAX_OBJECT_COUNT = 10000;   // immutable storage cannot grow, so allocate the ceiling
+static const int START_OBJECT_COUNT = 2;
 static const float GRID_SPACING = 2.0f;
 static const int FRAMES_PER_TIMING_PRINT = 60;
 
@@ -65,7 +63,6 @@ MainGame::MainGame()
 	_gameState = GameState::PLAY;
 	benchmark = false;
 	printsThisMode = 0;
-	mode = DrawMode::CPU_UPDATE;
 	objectCount = START_OBJECT_COUNT;
 	moveTimeLoc = moveDtLoc = moveCountLoc = moveHalfSideLoc = moveBoxHeightLoc = -1;
 	cameraUBO = 0;
@@ -80,7 +77,6 @@ MainGame::MainGame()
 	framesTimed = 0;
 	counter = 0.0f;
 	deltaSeconds = 0.0f;
-	terrainOn = false;
 	heightTexture = 0;
 	terrainTimeLoc = -1;
 }
@@ -96,11 +92,8 @@ MainGame::~MainGame()
 	glDeleteTextures(1, &heightTexture);
 }
 
-void MainGame::run(bool bench, int startCount)
+void MainGame::run()
 {
-	benchmark = bench;
-	if (startCount >= MIN_OBJECT_COUNT && startCount <= MAX_OBJECT_COUNT)
-		objectCount = startCount;
 	initSystems();
 	gameLoop();
 }
@@ -109,8 +102,16 @@ void MainGame::initSystems()
 {
 	_gameDisplay.initDisplay();
 
-	mesh1.loadModel("..\\res\\sphere.obj");
+	//Loads the same model but in different poly counts
+	ball1.loadModel("..\\res\\sphere.obj");
+	ball2.loadModel("..\\res\\sphereloweres.obj");
+	ball3.loadModel("..\\res\\spherelowestres.obj");
+
+	//Loads the same model but in different poly counts
 	waterBomb.loadModel("..\\res\\mine.obj");
+	waterBomb2.loadModel("..\\res\\mine2.obj");
+	waterBomb3.loadModel("..\\res\\mine3.obj");
+
 	explodingTexture.load("..\\res\\Paper.jpg");
 	waterTexture.load("..\\res\\water2.jpg");
 	waterFoamTexture.load("..\\res\\waterFoamTexture.png");
@@ -135,19 +136,19 @@ void MainGame::initSystems()
 	};
 	skybox.init(faces);
 
+	waterTransform.SetPos(glm::vec3(0.0f));
+
 	initGpuBuffers();   // before layoutGrid, which uploads into them
 	layoutGrid();
 	placeCamera();
 
-	
-#ifdef _DEBUG
-	std::cout << "DEBUG build: the CPU matrix loop is ~100x slower than Release. Measure in Release." << std::endl;
-#else
-	std::cout << "Release build" << std::endl;
-#endif
-	std::cout << "keys: 1 cpu update  2 compute move\n"
-		<< "      up / down: object count x10 / /10, from " << MIN_OBJECT_COUNT << " to " << MAX_OBJECT_COUNT
-		<< " (starting at " << objectCount << ")" << std::endl;
+	ballLodModel.addLODLevel(ball1, 50.0f);
+	ballLodModel.addLODLevel(ball2, 100.0f);
+	ballLodModel.addLODLevel(ball3, 1000.0f);
+
+	mineLodModel.addLODLevel(waterBomb, 50.0f);
+	mineLodModel.addLODLevel(waterBomb2, 100.0f);
+	mineLodModel.addLODLevel(waterBomb3, 1000.0f);
 }
 
 void MainGame::initTerrain()
@@ -190,6 +191,8 @@ void MainGame::initTerrain()
 		}
 	}
 
+	terrainCollider = AABB(glm::vec3(0.0f, -10.0f, 0.0f), TERRAIN_SIZE * 0.5f, 15.0f, TERRAIN_SIZE * 0.5f);
+
 	terrainMesh.init(vertices.data(), (unsigned int)vertices.size(), indices.data(), (unsigned int)indices.size());
 }
 
@@ -211,16 +214,21 @@ void MainGame::layoutGrid()
 
 	int index = 0; 
 
+	//Loops through the x and z coordinates inside the grid and sets the objects positions and scales within them
 	for (int z = 0; z < side && index < objectCount; z++)
 	{
 		for (int x = 0; x < side && index < objectCount; x++)
 		{
-			float posX = (x - side * 0.5f) * GRID_SPACING;
-			float posZ = (z - side * 0.5f) * GRID_SPACING;
+			if (objectCount >= 2)
+			{
+				objTransforms[0].SetPos(glm::vec3(10.0, 0.0, 0.0));
+				objTransforms[0].SetScale(glm::vec3(2.0f));
 
-			objTransforms[index].SetPos(glm::vec3(posX, 0.0f, posZ));
-			objTransforms[index].SetScale(glm::vec3(5.0f));
+				objTransforms[1].SetPos(glm::vec3(-10.0, 0.0, 0.0));
+				objTransforms[1].SetScale(glm::vec3(2.0f));
+			}
 
+			//Gives objects a collider for the camera to know whether or not to cull the object 
 			aabbColliders[index] = AABB(glm::vec3(0.0f), 5.0f, 5.0f, 5.0f);
 
 			++index;
@@ -272,6 +280,19 @@ void MainGame::dispatchTerrain()
 
 	glUniform1f(terrainTimeLoc, counter);
 
+	float camPosZ = myCamera.getPos().z;
+
+	if (camPosZ < -600.0f)
+	{
+		std::cout << "2 octaves" << std::endl;
+		terrainCompShader.setInt("OCTAVES", 2);
+	}
+
+	else if (camPosZ < -50.0f)
+	{
+		terrainCompShader.setInt("OCTAVES", 8);
+	}
+
 	// Round up in x and y. 512 / 16 is exactly 32 here, but another size may not divide.
 	const GLuint groups = (GLuint)((TERRAIN_TEXTURE_SIZE + TERRAIN_LOCAL_SIZE - 1) / TERRAIN_LOCAL_SIZE);
 	glDispatchCompute(groups, groups, 1);
@@ -280,26 +301,27 @@ void MainGame::dispatchTerrain()
     glMemoryBarrier(GL_TEXTURE_FETCH_BARRIER_BIT);
 }
 
-void MainGame::drawWaterMine()
+void MainGame::drawBall(Transform& objTransform)
 {
 	eMapping.Bind();
 	eMappingTexture.Bind(0);
+	eMapping.setMat4("model", objTransform.GetModel());
 	eMapping.setMat4("view", myCamera.getView());
 	eMapping.setMat4("projection", myCamera.getProjection());
 	eMapping.setVec3("cameraPos", myCamera.getPos());
 	eMapping.setInt("sampleTexture", 0);
 	eMapping.setInt("skybox", 2);
-	waterBomb.draw();
+	ballLodModel.render(myCamera.getPos(), objTransform.GetPos());
 }
 
-void MainGame::drawExplosion()
+void MainGame::drawExplosion(Transform& objTransform)
 {
 	geoShader.Bind(); 
 	explodingTexture.Bind(0);
 	geoShader.setMat4("transform", myCamera.getViewProjection());
 	geoShader.setFloat("time", counter);
 	geoShader.setInt("sampleTexture", 0);
-	mesh1.draw();
+	mineLodModel.render(myCamera.getPos(), objTransform.GetPos());
 }
 
 void MainGame::drawTerrain()
@@ -308,7 +330,10 @@ void MainGame::drawTerrain()
 	terrainDrawShader.Bind();
 	terrainDrawShader.setInt("waterTexture", 4); 
 	terrainDrawShader.setInt("waterFoamTexture", 3);
+	terrainDrawShader.setInt("skybox", 2);
 	terrainDrawShader.setVec3("viewPos", myCamera.getPos());
+	terrainDrawShader.setFloat("time", counter);
+
 	terrainMesh.draw();
 }
 
@@ -353,7 +378,7 @@ void MainGame::recordFrameTime()
 	if (framesTimed == FRAMES_PER_TIMING_PRINT)
 	{
 		static const char* names[] = { "", "cpu update", "compute move" };
-		std::cout << names[(int)mode] << "  " << objectCount << " objects"
+		std::cout << "  " << objectCount << " objects"
 			<< "  update " << updateMsTotal / framesTimed << " ms"
 			<< "  submit " << submitMsTotal / framesTimed << " ms"
 			<< "  compute " << computeMsTotal / framesTimed << " ms"
@@ -387,12 +412,6 @@ void MainGame::processInput()
 			if (evnt.key.repeat)   // a held key must not fire again
 				break;
 
-			if (evnt.key.keysym.sym == SDLK_t)
-			{
-				terrainOn = !terrainOn;
-				std::cout << "terrain " << (terrainOn ? "on" : "off") << std::endl;
-			}
-
 			if (evnt.key.keysym.sym == SDLK_UP)
 			{
 				myCamera.MoveForward(5.0f);
@@ -415,7 +434,7 @@ void MainGame::processInput()
 
 			if (evnt.key.keysym.sym == SDLK_a)
 			{
-				myCamera.RotateY(180);
+				myCamera.RotateY(10);
 			}
 			break;
 		}
@@ -428,6 +447,7 @@ void MainGame::drawGame()
 
 	float aspect = (float)_gameDisplay.getWidth() / _gameDisplay.getHeight();
 
+	//Creates a new cameraFrustum and ensures that it's pos and rot are always tracked
 	Frustum camFrustum = createFrustumFromCamera(myCamera, aspect, glm::radians(CAMERA_FOV), 0.1f, CAMERA_FAR);
 
 
@@ -435,7 +455,9 @@ void MainGame::drawGame()
 	updateCameraBuffer();
 	beginTimer(computeTimer);
 
-	if (terrainOn)
+	//Reduces unneccesary compute usage by only dispatching terrain every 4 frames. 
+	//Makes no visible difference and is much better for performance
+	if (frameIndex % 4 == 0)
 	{
 		dispatchTerrain();
 	}
@@ -448,9 +470,14 @@ void MainGame::drawGame()
 	glBindTexture(GL_TEXTURE_CUBE_MAP, skybox.textureID);
 	skybox.draw(&myCamera);
 
-	if (terrainOn)
+	if(terrainCollider.isOnFrustum(camFrustum, waterTransform))
 	{
 		drawTerrain();
+	}
+
+	else
+	{
+		std::cout << "Terrain is culled" << std::endl;
 	}
 
 	// submit: CPU time to issue the draw, not to run it. Mode 1 also issues its upload here.
@@ -461,9 +488,15 @@ void MainGame::drawGame()
 		//Checks if the current object in the loop is within the bounds of the camera frustum
 		if (aabbColliders[i].isOnFrustum(camFrustum, objTransforms[i]))
 		{
-			drawWaterMine();
-			eMapping.setMat4("model", waterBombTransform.GetModel());
-			drawExplosion();
+			if (i == 0)
+			{
+				drawBall(objTransforms[i]);
+			}
+
+			else if (i == 1)
+			{
+				drawExplosion(objTransforms[i]);
+			}
 		}
 
 		//Culls anything outside the frustum

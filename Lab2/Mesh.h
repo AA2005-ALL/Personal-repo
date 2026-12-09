@@ -65,9 +65,10 @@ public:
 	glm::vec3 getSpherePos() { return meshSphere.GetPos(); }
 	float getSphereRadius() { return meshSphere.GetRadius(); }
 
+	GLuint vao;
+	unsigned int drawCount; //how much of the vertexArrayObject do we want to draw
+
 private:
-
-
 
 	enum
 	{
@@ -79,10 +80,59 @@ private:
 
 	Sphere meshSphere;
 	GLuint vertexArrayObject;
-	GLuint vao; 
 	GLuint vbo;
 	GLuint ebo;
-	//GLuint EBO;
+};
 
-	unsigned int drawCount; //how much of the vertexArrayObject do we want to draw
+struct LODLevel {
+	const Mesh* geometry;
+	float maxDistanceSquared;
+};
+
+class DiscreteLODModel 
+{
+
+private:
+	std::vector<LODLevel> lodLevels;
+
+public:
+	// Insert levels in order from most detailed (closest) to least detailed (furthest)
+	void addLODLevel(const Mesh& mesh, float maxDistance) 
+	{
+		LODLevel level;
+		level.geometry = &mesh;
+
+		// Pre-calculate squared distance
+		level.maxDistanceSquared = maxDistance * maxDistance;
+		lodLevels.push_back(level);
+	}
+
+	void render(const glm::vec3& cameraPos, const glm::vec3& modelPos) 
+	{
+		if (lodLevels.empty())
+		{
+			return;
+		}
+
+		// Calculate squared distance from camera to model
+		glm::vec3 distanceVector = cameraPos - modelPos;
+		float distSquared = glm::dot(distanceVector, distanceVector);
+
+		// Iterate through levels and find the first one that fits the distance
+		int selectedLOD = 0;
+		for (size_t i = 0; i < lodLevels.size(); ++i) 
+		{
+			selectedLOD = i;
+
+			if (distSquared < lodLevels[i].maxDistanceSquared) 
+			{
+				break; // We found the correct LOD level
+			}
+		}
+
+		// Bind and draw the selected mesh
+		glBindVertexArray(lodLevels[selectedLOD].geometry->vao);
+		glDrawElements(GL_TRIANGLES, lodLevels[selectedLOD].geometry->drawCount, GL_UNSIGNED_INT, 0);
+		glBindVertexArray(0);
+	}
 };

@@ -11,12 +11,6 @@
 
 enum class GameState { PLAY, EXIT };
 
-// Week 9: who builds the matrices. Keys 1 and 2 switch at run time.
-enum class DrawMode
-{
-	CPU_UPDATE = 1,    // the Week 8 baseline: the CPU builds the matrices, SubData uploads them
-	COMPUTE_MOVE = 2   // a compute shader moves the objects and builds their matrices. The GPU owns the state
-};
 
 // Week 7: per-frame data for every shader. Matches CameraBlock (std140).
 struct CameraData
@@ -96,7 +90,7 @@ struct AABB : public Volume
 
 	bool isOnFrustum(const Frustum& camFrustum, const Transform& transform) const override
 	{
-		//Get global scale thanks to our transform
+		//Gets global scale from our transform
 		const glm::vec3 globalCentre(transform.GetModel() * glm::vec4(center, 1.f));
 
 		// Scaled orientation
@@ -135,15 +129,15 @@ public:
 	MainGame();
 	~MainGame();
 
-	void run(bool benchmark, int startCount);
+	void run();
 
 private:
 	void initSystems();
 	void initTerrain(); 
 	void dispatchTerrain();
 	void drawTerrain();
-	void drawWaterMine();
-	void drawExplosion();
+	void drawBall(Transform& objTransform);
+	void drawExplosion(Transform& objTransform);
 	float gridExtent();
 	void placeCamera();
 	int gridSide();
@@ -162,11 +156,16 @@ private:
 
 	Display _gameDisplay;
 	GameState _gameState;
-	Mesh mesh1;            // ball
+	Mesh ball1;          
+	Mesh ball2; 
+	Mesh ball3;
 	Mesh waterBomb;
-	Transform waterBombTransform;
+	Mesh waterBomb2; 
+	Mesh waterBomb3;
 	std::vector<Transform> objTransforms;
 	std::vector<AABB> aabbColliders;
+	AABB terrainCollider;
+	Transform waterTransform;
 	Camera myCamera;
 	Skybox skybox;
 	Shader eMapping;
@@ -174,7 +173,6 @@ private:
 
 	bool benchmark;        // --bench: cycle modes 1 and 2, one timing line each, then exit
 	int printsThisMode;
-	DrawMode mode;
 	int objectCount;
 
 	// vec4 not vec3: std430 pads a vec3 array to 16 bytes a row
@@ -201,13 +199,14 @@ private:
 	Shader terrainCompShader; // terrain.comp
 	Shader terrainDrawShader; // terrain.vert and object.frag
 	Mesh terrainMesh; // the flat grid
+	DiscreteLODModel ballLodModel; //Ball LOD layers
+	DiscreteLODModel mineLodModel; //Mine LOD layers
 	GLuint heightTexture; // R32F: written by terrain.comp, sampled by terrain.vert
 	GLint terrainTimeLoc;
 	Texture explodingTexture;
 	Texture eMappingTexture;
 	Texture waterFoamTexture;
 	Texture waterTexture;
-	bool terrainOn; // t key
 
 	float counter;         // seconds since start
 	float deltaSeconds;    // last frame length, the dt for move.comp
